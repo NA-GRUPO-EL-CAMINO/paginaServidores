@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1f3d85">
     <title>Acta de reunión | NA El Camino</title>
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
     <script src="api.js?v=3" defer></script>
-    <script src="acta.js?v=3" defer></script>
+    <script src="acta.js?v=4" defer></script>
   </head>
   <body class="pagina-app">
     <header class="app-header">
@@ -135,6 +135,44 @@
               <small id="error-cantidad-recien-llegados" class="mensaje-validacion" role="alert" aria-live="polite"></small>
             </div>
             <div id="campos-nombres" class="campos-nombres"></div>
+          </div>
+
+          <div class="separador-formulario"></div>
+
+          <fieldset class="grupo-campo grupo-recien">
+            <legend>¿Hubo aniversarios? <span>*</span></legend>
+            <p class="ayuda-campo">Indica si alguna persona celebró un aniversario.</p>
+            <div class="opciones-radio">
+              <label class="opcion-radio">
+                <input name="hayAniversarios" type="radio" value="si" required>
+                <span class="radio-marca"></span>
+                <span>Sí, hubo aniversarios</span>
+              </label>
+              <label class="opcion-radio">
+                <input name="hayAniversarios" type="radio" value="no" required>
+                <span class="radio-marca"></span>
+                <span>No hubo</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="grupo-aniversarios" class="grupo-nuevos" hidden>
+            <div class="campo campo-cantidad">
+              <label for="cantidad-aniversarios">Cantidad de aniversarios <span>*</span></label>
+              <input
+                id="cantidad-aniversarios"
+                name="cantidadAniversarios"
+                type="number"
+                min="1"
+                max="5"
+                step="1"
+                placeholder="De 1 a 5"
+                aria-describedby="ayuda-cantidad-aniversarios error-cantidad-aniversarios"
+              >
+              <small id="ayuda-cantidad-aniversarios" class="ayuda-campo">Puedes registrar entre 1 y 5 aniversarios.</small>
+              <small id="error-cantidad-aniversarios" class="mensaje-validacion" role="alert" aria-live="polite"></small>
+            </div>
+            <div id="campos-aniversarios" class="campos-aniversarios"></div>
           </div>
 
           <div class="formulario-pie">

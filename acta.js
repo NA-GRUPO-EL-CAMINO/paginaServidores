@@ -14,12 +14,30 @@ const grupoRecienLlegados = document.getElementById('grupo-recien-llegados');
 const cantidadRecienLlegados = document.getElementById('cantidad-recien-llegados');
 const errorCantidadRecienLlegados = document.getElementById('error-cantidad-recien-llegados');
 const camposNombres = document.getElementById('campos-nombres');
+const radiosAniversarios = document.querySelectorAll('input[name="hayAniversarios"]');
+const grupoAniversarios = document.getElementById('grupo-aniversarios');
+const cantidadAniversarios = document.getElementById('cantidad-aniversarios');
+const errorCantidadAniversarios = document.getElementById('error-cantidad-aniversarios');
+const camposAniversarios = document.getElementById('campos-aniversarios');
 const campoFecha = document.getElementById('fecha');
 const fechaFormateada = document.getElementById('fecha-formateada');
 const selectorFecha = campoFecha.closest('.selector-fecha');
 const botonCerrarSesion = document.getElementById('cerrar-sesion');
 const textoBotonGuardar = document.getElementById('guardar-texto');
 let puedeGuardarActa = false;
+
+const OPCIONES_LLAVEROS = [
+  'Blanco: Bienvenida',
+  'Naranja: 30 días',
+  'Verde: 60 días',
+  'Rojo: 90 días',
+  'Azul: 6 meses',
+  'Amarillo: 9 meses',
+  'Gris: 18 meses',
+  'Fosforescente: 1 año',
+  'Negro',
+  'Moneda'
+];
 
 botonCerrarSesion.addEventListener('click', cerrarSesion);
 campoFecha.addEventListener('change', actualizarFechaFormateada);
@@ -31,6 +49,10 @@ if (token) {
   });
 
   cantidadRecienLlegados.addEventListener('input', validarCantidadRecienLlegados);
+  radiosAniversarios.forEach((radio) => {
+    radio.addEventListener('change', actualizarCamposAniversarios);
+  });
+  cantidadAniversarios.addEventListener('input', validarCantidadAniversarios);
   formulario.addEventListener('submit', guardarActa);
   cargarServidores();
 }
@@ -157,6 +179,152 @@ function crearCamposNombres() {
   }
 }
 
+function actualizarCamposAniversarios() {
+  const seleccionado = document.querySelector('input[name="hayAniversarios"]:checked');
+  const hayAniversarios = seleccionado && seleccionado.value === 'si';
+  grupoAniversarios.hidden = !hayAniversarios;
+  cantidadAniversarios.required = Boolean(hayAniversarios);
+
+  if (!hayAniversarios) {
+    cantidadAniversarios.value = '';
+    cantidadAniversarios.setCustomValidity('');
+    errorCantidadAniversarios.textContent = '';
+    camposAniversarios.replaceChildren();
+    return;
+  }
+
+  validarCantidadAniversarios();
+}
+
+function validarCantidadAniversarios() {
+  const cantidad = Number(cantidadAniversarios.value);
+  const valorIngresado = cantidadAniversarios.value !== '';
+  const cantidadInvalida =
+    cantidadAniversarios.validity.badInput ||
+    (valorIngresado && (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 5));
+
+  if (cantidadInvalida) {
+    cantidadAniversarios.value = '';
+    cantidadAniversarios.setCustomValidity('Ingresa un número entero entre 1 y 5.');
+    errorCantidadAniversarios.textContent = 'Ese valor no es válido. Ingresa un número entero entre 1 y 5.';
+    camposAniversarios.replaceChildren();
+    return;
+  }
+
+  cantidadAniversarios.setCustomValidity('');
+  errorCantidadAniversarios.textContent = '';
+  crearCamposAniversarios();
+}
+
+function crearCamposAniversarios() {
+  const cantidad = Number(cantidadAniversarios.value);
+  const valoresExistentes = {};
+  camposAniversarios.querySelectorAll('input, select').forEach((entrada) => {
+    valoresExistentes[entrada.name] = entrada.value;
+  });
+  camposAniversarios.replaceChildren();
+
+  if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 5) {
+    return;
+  }
+
+  for (let numero = 1; numero <= cantidad; numero++) {
+    const tarjeta = document.createElement('section');
+    tarjeta.className = 'item-aniversario';
+
+    const titulo = document.createElement('h3');
+    titulo.textContent = 'Aniversario ' + numero;
+
+    const campos = document.createElement('div');
+    campos.className = 'campos-aniversario';
+
+    const campoNombre = document.createElement('div');
+    campoNombre.className = 'campo';
+    const etiquetaNombre = document.createElement('label');
+    etiquetaNombre.htmlFor = 'aniversario' + numero;
+    etiquetaNombre.textContent = 'Nombre de la persona';
+    agregarIndicadorObligatorio(etiquetaNombre);
+
+    const entradaNombre = document.createElement('input');
+    entradaNombre.id = 'aniversario' + numero;
+    entradaNombre.name = 'aniversario' + numero;
+    entradaNombre.type = 'text';
+    entradaNombre.maxLength = 60;
+    entradaNombre.autocomplete = 'off';
+    entradaNombre.required = true;
+    entradaNombre.value = valoresExistentes[entradaNombre.name] || '';
+    entradaNombre.addEventListener('input', () => entradaNombre.setCustomValidity(''));
+    campoNombre.append(etiquetaNombre, entradaNombre);
+
+    const campoLlavero = document.createElement('div');
+    campoLlavero.className = 'campo';
+    const etiquetaLlavero = document.createElement('label');
+    etiquetaLlavero.htmlFor = 'llavero' + numero;
+    etiquetaLlavero.textContent = 'Llavero';
+    agregarIndicadorObligatorio(etiquetaLlavero);
+
+    const selectLlavero = document.createElement('select');
+    selectLlavero.id = 'llavero' + numero;
+    selectLlavero.name = 'llavero' + numero;
+    selectLlavero.required = true;
+
+    const opcionInicial = document.createElement('option');
+    opcionInicial.value = '';
+    opcionInicial.textContent = '-- Selecciona un llavero --';
+    selectLlavero.appendChild(opcionInicial);
+    OPCIONES_LLAVEROS.forEach((opcion) => {
+      const elemento = document.createElement('option');
+      elemento.value = opcion;
+      elemento.textContent = opcion;
+      selectLlavero.appendChild(elemento);
+    });
+    selectLlavero.value = valoresExistentes[selectLlavero.name] || '';
+    campoLlavero.append(etiquetaLlavero, selectLlavero);
+
+    const campoTiempo = document.createElement('div');
+    campoTiempo.className = 'campo campo-tiempo-aniversario';
+    campoTiempo.hidden = true;
+
+    const etiquetaTiempo = document.createElement('label');
+    etiquetaTiempo.htmlFor = 'tiempoAniversario' + numero;
+    etiquetaTiempo.textContent = 'Tiempo de aniversario (años)';
+    agregarIndicadorObligatorio(etiquetaTiempo);
+
+    const entradaTiempo = document.createElement('input');
+    entradaTiempo.id = 'tiempoAniversario' + numero;
+    entradaTiempo.name = 'tiempoAniversario' + numero;
+    entradaTiempo.type = 'number';
+    entradaTiempo.min = '1';
+    entradaTiempo.step = '1';
+    entradaTiempo.placeholder = 'Ej. 2';
+    entradaTiempo.value = valoresExistentes[entradaTiempo.name] || '';
+    entradaTiempo.addEventListener('input', () => entradaTiempo.setCustomValidity(''));
+    campoTiempo.append(etiquetaTiempo, entradaTiempo);
+
+    const actualizarTiempo = () => {
+      const requiereTiempo = selectLlavero.value === 'Negro' || selectLlavero.value === 'Moneda';
+      campoTiempo.hidden = !requiereTiempo;
+      entradaTiempo.required = requiereTiempo;
+      if (!requiereTiempo) {
+        entradaTiempo.value = '';
+        entradaTiempo.setCustomValidity('');
+      }
+    };
+    selectLlavero.addEventListener('change', actualizarTiempo);
+    actualizarTiempo();
+
+    campos.append(campoNombre, campoLlavero, campoTiempo);
+    tarjeta.append(titulo, campos);
+    camposAniversarios.appendChild(tarjeta);
+  }
+}
+
+function agregarIndicadorObligatorio(etiqueta) {
+  const indicador = document.createElement('span');
+  indicador.textContent = ' *';
+  etiqueta.appendChild(indicador);
+}
+
 async function guardarActa(evento) {
   evento.preventDefault();
   if (!puedeGuardarActa) {
@@ -189,6 +357,44 @@ async function guardarActa(evento) {
     }
   }
 
+  const seleccionadoAniversarios = document.querySelector('input[name="hayAniversarios"]:checked');
+  if (seleccionadoAniversarios && seleccionadoAniversarios.value === 'si') {
+    const cantidad = Number(cantidadAniversarios.value);
+    if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 5) {
+      cantidadAniversarios.value = '';
+      cantidadAniversarios.setCustomValidity('Ingresa un número entero entre 1 y 5.');
+      errorCantidadAniversarios.textContent = 'Ese valor no es válido. Ingresa un número entero entre 1 y 5.';
+      cantidadAniversarios.reportValidity();
+      camposAniversarios.replaceChildren();
+      return;
+    }
+
+    for (let numero = 1; numero <= cantidad; numero++) {
+      const nombre = document.getElementById('aniversario' + numero);
+      const llavero = document.getElementById('llavero' + numero);
+      const tiempo = document.getElementById('tiempoAniversario' + numero);
+      const nombreLimpio = nombre.value.trim();
+
+      if (!nombreLimpio) {
+        nombre.setCustomValidity('Escribe el nombre de la persona que celebra el aniversario.');
+        nombre.reportValidity();
+        return;
+      }
+      nombre.setCustomValidity('');
+      nombre.value = nombreLimpio;
+
+      if (llavero.value === 'Negro' || llavero.value === 'Moneda') {
+        const anios = Number(tiempo.value);
+        if (!/^\d+$/.test(tiempo.value) || !Number.isSafeInteger(anios) || anios < 1) {
+          tiempo.setCustomValidity('Ingresa los años del aniversario como un número entero mayor que cero.');
+          tiempo.reportValidity();
+          return;
+        }
+        tiempo.setCustomValidity('');
+      }
+    }
+  }
+
   mensajeActa.textContent = '';
   mensajeActa.classList.remove('exito');
   botonGuardar.disabled = true;
@@ -203,11 +409,16 @@ async function guardarActa(evento) {
     asistentes: datos.get('asistentes'),
     hayRecienLlegados: datos.get('hayRecienLlegados'),
     cantidadRecienLlegados: datos.get('cantidadRecienLlegados') || '0',
+    hayAniversarios: datos.get('hayAniversarios'),
+    cantidadAniversarios: datos.get('cantidadAniversarios') || '0',
     septima: datos.get('septima')
   };
 
   for (let numero = 1; numero <= 5; numero++) {
     parametros['nombre' + numero] = datos.get('nombre' + numero) || '';
+    parametros['aniversario' + numero] = datos.get('aniversario' + numero) || '';
+    parametros['llavero' + numero] = datos.get('llavero' + numero) || '';
+    parametros['tiempoAniversario' + numero] = datos.get('tiempoAniversario' + numero) || '';
   }
 
   try {
@@ -216,6 +427,7 @@ async function guardarActa(evento) {
     mensajeActa.classList.add('exito');
     formulario.reset();
     actualizarCamposRecienLlegados();
+    actualizarCamposAniversarios();
     actualizarFechaFormateada();
   } catch (error) {
     manejarErrorApi(error);
