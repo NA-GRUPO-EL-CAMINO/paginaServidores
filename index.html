@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <title>Verificar clave</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="panel" aria-labelledby="titulo">
+      <section id="formulario-clave">
+        <div class="icono" aria-hidden="true">🔐</div>
+        <h1 id="titulo">Acceso privado</h1>
+        <p class="descripcion">Ingresa la clave para continuar.</p>
+
+        <form id="formulario" method="post" target="respuesta-gas">
+          <label for="clave">Clave</label>
+          <input
+            id="clave"
+            name="clave"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Escribe tu clave"
+            required
+          >
+          <input id="nonce" name="nonce" type="hidden">
+          <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+          <button id="boton-enviar" type="submit">Verificar</button>
+        </form>
+      </section>
+
+      <section id="acceso-concedido" class="oculto" aria-live="polite">
+        <div class="icono exito" aria-hidden="true">✓</div>
+        <h1>Acceso verificado</h1>
+        <p class="descripcion">La clave es correcta. Ya puedes continuar.</p>
+      </section>
+    </main>
+    <iframe name="respuesta-gas" title="Respuesta de verificación" class="marco-oculto" aria-hidden="true" tabindex="-1"></iframe>
+  </body>
+</html>
