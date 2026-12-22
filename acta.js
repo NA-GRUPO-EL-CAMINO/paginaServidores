@@ -425,7 +425,9 @@ async function guardarActa(evento) {
     const respuesta = await llamarAppsScript(parametros);
     mensajeActa.textContent = 'Acta guardada correctamente. ID: ' + respuesta.id;
     mensajeActa.classList.add('exito');
+    const coordinadorGuardado = selectCoordinador.value;
     formulario.reset();
+    selectCoordinador.value = coordinadorGuardado;
     actualizarCamposRecienLlegados();
     actualizarCamposAniversarios();
     actualizarFechaFormateada();
