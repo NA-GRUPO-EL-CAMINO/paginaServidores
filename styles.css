@@ -547,6 +547,14 @@ button:disabled {
   letter-spacing: -0.045em;
 }
 
+.welcome-card h1 .nombre-servidor:not([hidden]) {
+  display: inline-block;
+  padding: 0 0.18em;
+  border-radius: 0.18em;
+  background: rgb(255 255 255 / 15%);
+  color: #ffe28a;
+}
+
 .welcome-card p:not(.eyebrow) {
   max-width: 460px;
   margin: 0;

@@ -39,6 +39,13 @@ formulario.addEventListener('submit', async (evento) => {
       throw new Error('El servidor no inició una sesión válida.');
     }
 
+    sessionStorage.removeItem('servidorAplicacion');
+    if (respuesta.rol === 'servidor' &&
+        typeof respuesta.servidor === 'string' &&
+        respuesta.servidor.trim()) {
+      sessionStorage.setItem('servidorAplicacion', respuesta.servidor.trim());
+    }
+
     sessionStorage.setItem('tokenAplicacion', respuesta.token);
     window.location.replace('menu.html');
   } catch (error) {
