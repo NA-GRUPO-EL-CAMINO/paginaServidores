@@ -6,7 +6,6 @@ const campoClave = document.getElementById('clave');
 const campoNonce = document.getElementById('nonce');
 const botonEnviar = document.getElementById('boton-enviar');
 const mensaje = document.getElementById('mensaje');
-const marcoRespuesta = document.querySelector('iframe[name="respuesta-gas"]');
 
 let noncePendiente = '';
 let temporizador;
@@ -26,9 +25,10 @@ formulario.addEventListener('submit', (evento) => {
 });
 
 window.addEventListener('message', (evento) => {
-  if (evento.source !== marcoRespuesta.contentWindow ||
+  if (!/^https:\/\/(?:[a-z0-9-]+-)?script\.googleusercontent\.com$/i.test(evento.origin) ||
       !evento.data ||
-      evento.data.nonce !== noncePendiente) {
+      evento.data.nonce !== noncePendiente ||
+      typeof evento.data.valida !== 'boolean') {
     return;
   }
 
