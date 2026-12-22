@@ -1,13 +1,14 @@
 const formulario = document.getElementById('formulario');
 const campoClave = document.getElementById('clave');
 const botonEnviar = document.getElementById('boton-enviar');
+const textoBotonEnviar = document.getElementById('boton-enviar-texto');
 const mensaje = document.getElementById('mensaje');
 
 formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault();
   mensaje.textContent = '';
   botonEnviar.disabled = true;
-  botonEnviar.textContent = 'Verificando…';
+  textoBotonEnviar.textContent = 'Verificando…';
 
   try {
     const respuesta = await llamarAppsScript({
@@ -32,6 +33,6 @@ formulario.addEventListener('submit', async (evento) => {
     mensaje.textContent = error.message || 'No se pudo verificar la clave. Inténtalo de nuevo.';
   } finally {
     botonEnviar.disabled = false;
-    botonEnviar.textContent = 'Verificar';
+    textoBotonEnviar.textContent = 'Ingresar';
   }
 });

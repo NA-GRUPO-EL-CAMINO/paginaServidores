@@ -15,11 +15,14 @@ const cantidadRecienLlegados = document.getElementById('cantidad-recien-llegados
 const camposNombres = document.getElementById('campos-nombres');
 const campoFecha = document.getElementById('fecha');
 const fechaFormateada = document.getElementById('fecha-formateada');
+const selectorFecha = campoFecha.closest('.selector-fecha');
 const botonCerrarSesion = document.getElementById('cerrar-sesion');
+const textoBotonGuardar = document.getElementById('guardar-texto');
 let puedeGuardarActa = false;
 
 botonCerrarSesion.addEventListener('click', cerrarSesion);
 campoFecha.addEventListener('change', actualizarFechaFormateada);
+actualizarFechaFormateada();
 
 if (token) {
   radiosRecienLlegados.forEach((radio) => {
@@ -137,7 +140,7 @@ async function guardarActa(evento) {
   mensajeActa.textContent = '';
   mensajeActa.classList.remove('exito');
   botonGuardar.disabled = true;
-  botonGuardar.textContent = 'Guardando...';
+  textoBotonGuardar.textContent = 'Guardando...';
 
   const datos = new FormData(formulario);
   const parametros = {
@@ -167,24 +170,26 @@ async function guardarActa(evento) {
     mensajeActa.textContent = error.message || 'No se pudo guardar el acta.';
   } finally {
     botonGuardar.disabled = !puedeGuardarActa;
-    botonGuardar.textContent = 'Guardar acta';
+    textoBotonGuardar.textContent = 'Guardar acta';
   }
 }
 
 function actualizarFechaFormateada() {
   if (!campoFecha.value) {
-    fechaFormateada.textContent = 'Selecciona una fecha.';
+    selectorFecha.classList.add('sin-fecha');
+    fechaFormateada.textContent = 'Selecciona una fecha';
     return;
   }
 
   const partes = campoFecha.value.split('-').map(Number);
   const fecha = new Date(partes[0], partes[1] - 1, partes[2], 12);
   const dia = new Intl.DateTimeFormat('es-ES', { weekday: 'long' }).format(fecha);
-  const mes = new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(fecha);
+  const mes = new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(fecha).toLocaleLowerCase('es-ES');
   const capitalizar = (texto) => texto.charAt(0).toLocaleUpperCase('es-ES') + texto.slice(1);
 
+  selectorFecha.classList.remove('sin-fecha');
   fechaFormateada.textContent =
-    capitalizar(dia) + ', ' + partes[2] + ' - ' + capitalizar(mes) + ' - ' + partes[0];
+    capitalizar(dia) + ', ' + partes[2] + ' - ' + mes + ' - ' + partes[0];
 }
 
 async function cerrarSesion() {
