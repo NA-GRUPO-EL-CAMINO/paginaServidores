@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f3d85">
+    <title>Servidores | NA El Camino</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+    <script src="api.js?v=3" defer></script>
+    <script src="servidores.js?v=1" defer></script>
+  </head>
+  <body class="pagina-app">
+    <header class="app-header">
+      <a class="marca" href="menu.html" aria-label="NA El Camino, panel principal">
+        <img src="assets/na-logo.png" alt="">
+        <span class="marca-texto">
+          <strong>NA El Camino</strong>
+          <small>Panel de reuniones</small>
+        </span>
+      </a>
+
+      <nav class="menu-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="acta.html">
+          <span class="nav-icono" aria-hidden="true">▤</span>
+          ACTA REUNION
+        </a>
+        <a class="nav-link activo" href="servidores.html" aria-current="page">
+          <span class="nav-icono" aria-hidden="true">♙</span>
+          SERVIDORES
+        </a>
+        <a class="nav-link" href="menu.html#estadisticas">
+          <span class="nav-icono" aria-hidden="true">▥</span>
+          ESTADISTICAS
+        </a>
+      </nav>
+
+      <button id="cerrar-sesion" class="boton-cerrar-sesion" type="button">
+        <span class="logout-icono" aria-hidden="true">↗</span>
+        Cerrar sesión
+      </button>
+    </header>
+
+    <main class="page-content pagina-servidores">
+      <div class="migas">
+        <a href="menu.html">Panel principal</a>
+        <span aria-hidden="true">/</span>
+        <span>Servidores</span>
+      </div>
+
+      <section class="acta-intro">
+        <div>
+          <p class="eyebrow">DIRECTORIO DEL GRUPO</p>
+          <h1>Servidores</h1>
+          <p>Consulta quiénes sirven y el servicio que desempeña cada persona.</p>
+        </div>
+        <span class="estado-formulario"><i aria-hidden="true"></i> Directorio</span>
+      </section>
+
+      <section class="tabla-card" aria-labelledby="titulo-directorio">
+        <div class="tabla-card-heading">
+          <div>
+            <p class="eyebrow">LISTA ACTUAL</p>
+            <h2 id="titulo-directorio">Directorio de servidores</h2>
+          </div>
+          <span id="contador-servidores" class="contador-servidores"></span>
+        </div>
+
+        <p id="mensaje-permisos" class="nota-permisos" role="status" aria-live="polite"></p>
+        <p id="mensaje-directorio" class="mensaje" role="status" aria-live="polite"></p>
+
+        <div class="tabla-scroll">
+          <table class="tabla-servidores">
+            <thead>
+              <tr>
+                <th scope="col">Servidor</th>
+                <th scope="col">Servicio</th>
+                <th id="encabezado-acciones" scope="col" hidden>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="lista-servidores"></tbody>
+          </table>
+          <p id="directorio-vacio" class="directorio-vacio" hidden>No hay servidores registrados.</p>
+        </div>
+      </section>
+
+      <section id="panel-edicion" class="form-card panel-edicion-servidores" hidden>
+        <div class="form-card-heading">
+          <span class="numero-seccion">+</span>
+          <div>
+            <h2>Agregar servidor</h2>
+            <p>Completa los datos para añadir un registro a la hoja servidores.</p>
+          </div>
+        </div>
+
+        <form id="form-agregar-servidor" class="formulario-servidor">
+          <div class="campo">
+            <label for="nuevo-nombre">Nombre del servidor <span>*</span></label>
+            <input id="nuevo-nombre" name="nombre" type="text" maxlength="100" autocomplete="off" required>
+          </div>
+          <div class="campo">
+            <label for="nueva-clave">Clave <span>*</span></label>
+            <input id="nueva-clave" name="clave" type="password" autocomplete="new-password" required>
+          </div>
+          <div class="campo">
+            <label for="nuevo-servicio">Servicio <span>*</span></label>
+            <select id="nuevo-servicio" name="servicio" required>
+              <option value="">Cargando servicios...</option>
+            </select>
+          </div>
+          <div class="formulario-servidor-pie">
+            <p id="mensaje-agregar-servidor" class="mensaje" role="status" aria-live="polite"></p>
+            <button id="boton-agregar-servidor" class="boton-principal boton-guardar" type="submit">
+              <span id="texto-agregar-servidor">Agregar servidor</span>
+              <span class="flecha-boton" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <small class="ayuda-campo ayuda-clave">La clave se guarda en la hoja, pero nunca se muestra en el directorio.</small>
+        </form>
+      </section>
+    </main>
+
+    <iframe name="respuesta-gas" title="Respuesta del servidor" class="marco-oculto" aria-hidden="true" tabindex="-1"></iframe>
+  </body>
+</html>
