@@ -1,36 +1,59 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
   <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="utf-8">
-    <title>Verificar clave</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f3d85">
+    <title>Acceso | NA El Camino</title>
     <link rel="stylesheet" href="styles.css">
     <script src="api.js?v=3" defer></script>
     <script src="script.js?v=5" defer></script>
   </head>
-  <body>
-    <main class="panel" aria-labelledby="titulo">
-      <section id="formulario-clave">
-        <div class="icono" aria-hidden="true">🔐</div>
-        <h1 id="titulo">Acceso privado</h1>
-        <p class="descripcion">Ingresa la clave para continuar.</p>
-
-        <form id="formulario">
-          <label for="clave">Clave</label>
-          <input
-            id="clave"
-            name="clave"
-            type="password"
-            autocomplete="current-password"
-            placeholder="Escribe tu clave"
-            required
-          >
-          <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
-          <button id="boton-enviar" type="submit">Verificar</button>
-        </form>
+  <body class="pagina-login">
+    <main class="login-shell">
+      <section class="login-brand" aria-label="NA El Camino">
+        <div class="login-logo">
+          <img src="assets/na-logo.png" alt="Logo de NA">
+        </div>
+        <p class="login-eyebrow">NA EL CAMINO</p>
+        <h1>Un espacio para estar conectados.</h1>
+        <p class="login-copy">Accede al panel de reuniones y herramientas del grupo.</p>
+        <div class="login-decoracion" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="login-footnote">Acceso exclusivo para miembros autorizados</p>
       </section>
 
+      <section class="login-panel" aria-labelledby="titulo">
+        <div class="login-panel-top">
+          <span class="login-tag">BIENVENIDO</span>
+          <span class="login-status"><i aria-hidden="true"></i> Sitio privado</span>
+        </div>
+        <h2 id="titulo">Acceso privado</h2>
+        <p class="login-description">Escribe tu clave para continuar al panel.</p>
+
+        <form id="formulario">
+          <div class="campo">
+            <label for="clave">Clave de acceso</label>
+            <input
+              id="clave"
+              name="clave"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Ingresa tu clave"
+              required
+            >
+          </div>
+          <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+          <button id="boton-enviar" class="boton-principal" type="submit">
+            <span>Ingresar</span>
+            <span class="flecha-boton" aria-hidden="true">→</span>
+          </button>
+        </form>
+        <p class="login-help">Tu clave se verifica de forma segura.</p>
+      </section>
     </main>
-    <iframe name="respuesta-gas" title="Respuesta de verificación" class="marco-oculto" aria-hidden="true" tabindex="-1"></iframe>
+
+    <iframe name="respuesta-gas" title="Respuesta del servidor" class="marco-oculto" aria-hidden="true" tabindex="-1"></iframe>
   </body>
 </html>
