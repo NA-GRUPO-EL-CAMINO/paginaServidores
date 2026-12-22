@@ -273,6 +273,46 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.entrada-clave {
+  position: relative;
+}
+
+.entrada-clave input {
+  padding-right: 50px !important;
+}
+
+.boton-visibilidad-clave {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #75819a;
+  transform: translateY(-50%);
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.boton-visibilidad-clave:hover {
+  background: #f0f3fa;
+  color: var(--azul);
+}
+
+.boton-visibilidad-clave svg {
+  width: 19px;
+  height: 19px;
+}
+
+.boton-visibilidad-clave[aria-pressed="false"] .icono-ocultar-clave,
+.boton-visibilidad-clave[aria-pressed="true"] .icono-mostrar-clave {
+  display: none;
+}
+
 .boton-principal {
   width: 100%;
   min-height: 50px;

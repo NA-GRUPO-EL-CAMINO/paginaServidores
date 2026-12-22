@@ -2,7 +2,19 @@ const formulario = document.getElementById('formulario');
 const campoClave = document.getElementById('clave');
 const botonEnviar = document.getElementById('boton-enviar');
 const textoBotonEnviar = document.getElementById('boton-enviar-texto');
+const botonVerClave = document.getElementById('boton-ver-clave');
 const mensaje = document.getElementById('mensaje');
+
+botonVerClave.addEventListener('click', () => {
+  const mostrarClave = campoClave.type === 'password';
+  const etiqueta = mostrarClave ? 'Ocultar clave' : 'Mostrar clave';
+
+  campoClave.type = mostrarClave ? 'text' : 'password';
+  botonVerClave.setAttribute('aria-label', etiqueta);
+  botonVerClave.setAttribute('aria-pressed', String(mostrarClave));
+  botonVerClave.title = etiqueta;
+  campoClave.focus();
+});
 
 formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault();

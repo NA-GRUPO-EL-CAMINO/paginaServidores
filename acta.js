@@ -27,16 +27,16 @@ const textoBotonGuardar = document.getElementById('guardar-texto');
 let puedeGuardarActa = false;
 
 const OPCIONES_LLAVEROS = [
-  '🤍 Blanco: Bienvenida',
-  '🧡 Naranja: 30 días',
-  '💚 Verde: 60 días',
-  '❤️ Rojo: 90 días',
-  '💙 Azul: 6 meses',
-  '💛 Amarillo: 9 meses',
-  '💗Fosforescente: 1 año',
-  '🩶 Gris: 18 meses',
-  '🖤 Negro',
-  '🪙 Moneda'
+  { value: 'Blanco: Bienvenida', label: '🤍 Blanco: Bienvenida' },
+  { value: 'Naranja: 30 días', label: '🧡 Naranja: 30 días' },
+  { value: 'Verde: 60 días', label: '💚 Verde: 60 días' },
+  { value: 'Rojo: 90 días', label: '❤️ Rojo: 90 días' },
+  { value: 'Azul: 6 meses', label: '💙 Azul: 6 meses' },
+  { value: 'Amarillo: 9 meses', label: '💛 Amarillo: 9 meses' },
+  { value: 'Fosforescente: 1 año', label: '💗 Fosforescente: 1 año' },
+  { value: 'Gris: 18 meses', label: '🩶 Gris: 18 meses' },
+  { value: 'Negro', label: '🖤 Negro' },
+  { value: 'Moneda', label: '🪙 Moneda' }
 ];
 
 botonCerrarSesion.addEventListener('click', cerrarSesion);
@@ -274,8 +274,8 @@ function crearCamposAniversarios() {
     selectLlavero.appendChild(opcionInicial);
     OPCIONES_LLAVEROS.forEach((opcion) => {
       const elemento = document.createElement('option');
-      elemento.value = opcion;
-      elemento.textContent = opcion;
+      elemento.value = opcion.value;
+      elemento.textContent = opcion.label;
       selectLlavero.appendChild(elemento);
     });
     selectLlavero.value = valoresExistentes[selectLlavero.name] || '';
