@@ -13,6 +13,7 @@ const radiosRecienLlegados = document.querySelectorAll('input[name="hayRecienLle
 const grupoRecienLlegados = document.getElementById('grupo-recien-llegados');
 const cantidadRecienLlegados = document.getElementById('cantidad-recien-llegados');
 const camposNombres = document.getElementById('campos-nombres');
+let puedeGuardarActa = false;
 
 if (token) {
   radiosRecienLlegados.forEach((radio) => {
@@ -44,8 +45,24 @@ async function cargarServidores() {
       selectCoordinador.appendChild(opcion);
     });
 
-    selectCoordinador.disabled = respuesta.servidores.length === 0;
-    botonGuardar.disabled = respuesta.servidores.length === 0;
+    if (respuesta.rol === 'servidor') {
+      if (!respuesta.servidor || respuesta.servidores.indexOf(respuesta.servidor) === -1) {
+        throw new Error('No se pudo identificar al servidor de esta sesión.');
+      }
+      selectCoordinador.value = respuesta.servidor;
+      selectCoordinador.disabled = true;
+      puedeGuardarActa = true;
+      botonGuardar.disabled = false;
+      mensajeServidores.textContent = 'El acta se guardará con tu nombre de servidor.';
+    } else if (respuesta.rol === 'consulta') {
+      selectCoordinador.disabled = respuesta.servidores.length === 0;
+      botonGuardar.disabled = true;
+      mensajeServidores.textContent = 'Acceso de consulta: puedes ver el formulario, pero no enviar ni guardar actas.';
+      mensajeServidores.classList.add('info');
+    } else {
+      throw new Error('El servidor devolvió un rol no reconocido.');
+    }
+
     if (respuesta.servidores.length === 0) {
       mensajeServidores.textContent = 'No hay servidores con nombre en la columna A.';
     }
@@ -106,6 +123,11 @@ function crearCamposNombres() {
 
 async function guardarActa(evento) {
   evento.preventDefault();
+  if (!puedeGuardarActa) {
+    mensajeActa.textContent = 'Tu tipo de acceso no permite guardar actas.';
+    return;
+  }
+
   mensajeActa.textContent = '';
   mensajeActa.classList.remove('exito');
   botonGuardar.disabled = true;
@@ -116,7 +138,7 @@ async function guardarActa(evento) {
     accion: 'guardarActa',
     token: token,
     fecha: datos.get('fecha'),
-    coordinador: datos.get('coordinador'),
+    coordinador: selectCoordinador.value,
     asistentes: datos.get('asistentes'),
     hayRecienLlegados: datos.get('hayRecienLlegados'),
     cantidadRecienLlegados: datos.get('cantidadRecienLlegados') || '0',
@@ -137,7 +159,7 @@ async function guardarActa(evento) {
     manejarErrorApi(error);
     mensajeActa.textContent = error.message || 'No se pudo guardar el acta.';
   } finally {
-    botonGuardar.disabled = false;
+    botonGuardar.disabled = !puedeGuardarActa;
     botonGuardar.textContent = 'Guardar acta';
   }
 }

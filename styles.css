@@ -126,6 +126,10 @@ button:disabled {
   color: #15803d;
 }
 
+.mensaje.info {
+  color: #1d4ed8;
+}
+
 .oculto,
 .marco-oculto {
   display: none;
