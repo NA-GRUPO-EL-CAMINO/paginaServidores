@@ -27,16 +27,16 @@ const textoBotonGuardar = document.getElementById('guardar-texto');
 let puedeGuardarActa = false;
 
 const OPCIONES_LLAVEROS = [
-  'Blanco: Bienvenida',
-  'Naranja: 30 días',
-  'Verde: 60 días',
-  'Rojo: 90 días',
-  'Azul: 6 meses',
-  'Amarillo: 9 meses',
-  'Gris: 18 meses',
-  'Fosforescente: 1 año',
-  'Negro',
-  'Moneda'
+  '🤍 Blanco: Bienvenida',
+  '🧡 Naranja: 30 días',
+  '💚 Verde: 60 días',
+  '❤️ Rojo: 90 días',
+  '💙 Azul: 6 meses',
+  '💛 Amarillo: 9 meses',
+  '💗Fosforescente: 1 año',
+  '🩶 Gris: 18 meses',
+  '🖤 Negro',
+  '🪙 Moneda'
 ];
 
 botonCerrarSesion.addEventListener('click', cerrarSesion);
