@@ -12,6 +12,7 @@ const botonGuardar = document.getElementById('guardar-acta');
 const radiosRecienLlegados = document.querySelectorAll('input[name="hayRecienLlegados"]');
 const grupoRecienLlegados = document.getElementById('grupo-recien-llegados');
 const cantidadRecienLlegados = document.getElementById('cantidad-recien-llegados');
+const errorCantidadRecienLlegados = document.getElementById('error-cantidad-recien-llegados');
 const camposNombres = document.getElementById('campos-nombres');
 const campoFecha = document.getElementById('fecha');
 const fechaFormateada = document.getElementById('fecha-formateada');
@@ -29,7 +30,7 @@ if (token) {
     radio.addEventListener('change', actualizarCamposRecienLlegados);
   });
 
-  cantidadRecienLlegados.addEventListener('input', crearCamposNombres);
+  cantidadRecienLlegados.addEventListener('input', validarCantidadRecienLlegados);
   formulario.addEventListener('submit', guardarActa);
   cargarServidores();
 }
@@ -89,10 +90,32 @@ function actualizarCamposRecienLlegados() {
 
   if (!hayRecienLlegados) {
     cantidadRecienLlegados.value = '';
+    cantidadRecienLlegados.setCustomValidity('');
+    errorCantidadRecienLlegados.textContent = '';
     camposNombres.replaceChildren();
     return;
   }
 
+  validarCantidadRecienLlegados();
+}
+
+function validarCantidadRecienLlegados() {
+  const cantidad = Number(cantidadRecienLlegados.value);
+  const valorIngresado = cantidadRecienLlegados.value !== '';
+  const cantidadInvalida =
+    cantidadRecienLlegados.validity.badInput ||
+    (valorIngresado && (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 5));
+
+  if (cantidadInvalida) {
+    cantidadRecienLlegados.value = '';
+    cantidadRecienLlegados.setCustomValidity('Ingresa un número entero entre 1 y 5.');
+    errorCantidadRecienLlegados.textContent = 'Ese valor no es válido. Ingresa un número entero entre 1 y 5.';
+    camposNombres.replaceChildren();
+    return;
+  }
+
+  cantidadRecienLlegados.setCustomValidity('');
+  errorCantidadRecienLlegados.textContent = '';
   crearCamposNombres();
 }
 
@@ -114,7 +137,10 @@ function crearCamposNombres() {
 
     const etiqueta = document.createElement('label');
     etiqueta.htmlFor = 'nombre' + numero;
-    etiqueta.textContent = 'Nombre ' + numero;
+    etiqueta.textContent = 'Recién llegado ' + numero;
+    const indicadorObligatorio = document.createElement('span');
+    indicadorObligatorio.textContent = ' *';
+    etiqueta.appendChild(indicadorObligatorio);
 
     const entrada = document.createElement('input');
     entrada.id = 'nombre' + numero;
@@ -124,6 +150,7 @@ function crearCamposNombres() {
     entrada.autocomplete = 'off';
     entrada.required = true;
     entrada.value = nombresExistentes[entrada.name] || '';
+    entrada.addEventListener('input', () => entrada.setCustomValidity(''));
 
     campo.append(etiqueta, entrada);
     camposNombres.appendChild(campo);
@@ -135,6 +162,31 @@ async function guardarActa(evento) {
   if (!puedeGuardarActa) {
     mensajeActa.textContent = 'Tu tipo de acceso no permite guardar actas.';
     return;
+  }
+
+  const seleccionado = document.querySelector('input[name="hayRecienLlegados"]:checked');
+  if (seleccionado && seleccionado.value === 'si') {
+    const cantidad = Number(cantidadRecienLlegados.value);
+    if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 5) {
+      cantidadRecienLlegados.value = '';
+      cantidadRecienLlegados.setCustomValidity('Ingresa un número entero entre 1 y 5.');
+      errorCantidadRecienLlegados.textContent = 'Ese valor no es válido. Ingresa un número entero entre 1 y 5.';
+      cantidadRecienLlegados.reportValidity();
+      camposNombres.replaceChildren();
+      return;
+    }
+
+    const entradasNombre = camposNombres.querySelectorAll('input');
+    for (const entrada of entradasNombre) {
+      const nombre = entrada.value.trim();
+      if (!nombre) {
+        entrada.setCustomValidity('Escribe el nombre de la persona recién llegada.');
+        entrada.reportValidity();
+        return;
+      }
+      entrada.setCustomValidity('');
+      entrada.value = nombre;
+    }
   }
 
   mensajeActa.textContent = '';

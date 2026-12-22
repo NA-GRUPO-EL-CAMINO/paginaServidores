@@ -129,8 +129,10 @@
                 max="5"
                 step="1"
                 placeholder="De 1 a 5"
+                aria-describedby="ayuda-cantidad-recien-llegados error-cantidad-recien-llegados"
               >
-              <small class="ayuda-campo">Puedes registrar entre 1 y 5 nombres.</small>
+              <small id="ayuda-cantidad-recien-llegados" class="ayuda-campo">Puedes registrar entre 1 y 5 nombres.</small>
+              <small id="error-cantidad-recien-llegados" class="mensaje-validacion" role="alert" aria-live="polite"></small>
             </div>
             <div id="campos-nombres" class="campos-nombres"></div>
           </div>
