@@ -145,7 +145,8 @@ button:disabled {
   min-height: 72px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 16px;
   padding: 0 24px;
   border-bottom: 1px solid #e2e8f0;
   background: #fff;
@@ -174,6 +175,22 @@ button:disabled {
   background: #eff6ff;
   color: #1d4ed8;
   outline: none;
+}
+
+.boton-cerrar-sesion {
+  width: auto;
+  min-width: max-content;
+  min-height: 42px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+}
+
+.boton-cerrar-sesion:hover:not(:disabled) {
+  border-color: #94a3b8;
+  background: #f8fafc;
 }
 
 .menu-main {
@@ -216,6 +233,13 @@ button:disabled {
 
 .campo label {
   margin: 0;
+}
+
+.fecha-formateada {
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .grupo-campo {
@@ -272,16 +296,24 @@ button:disabled {
   }
 
   .menu-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
     padding: 8px 12px;
   }
 
   .menu-nav {
+    width: 100%;
     gap: 0;
   }
 
   .menu-nav a {
     padding: 12px 10px;
     font-size: 12px;
+  }
+
+  .boton-cerrar-sesion {
+    min-height: 38px;
   }
 
   .menu-main {

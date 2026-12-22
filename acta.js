@@ -13,7 +13,13 @@ const radiosRecienLlegados = document.querySelectorAll('input[name="hayRecienLle
 const grupoRecienLlegados = document.getElementById('grupo-recien-llegados');
 const cantidadRecienLlegados = document.getElementById('cantidad-recien-llegados');
 const camposNombres = document.getElementById('campos-nombres');
+const campoFecha = document.getElementById('fecha');
+const fechaFormateada = document.getElementById('fecha-formateada');
+const botonCerrarSesion = document.getElementById('cerrar-sesion');
 let puedeGuardarActa = false;
+
+botonCerrarSesion.addEventListener('click', cerrarSesion);
+campoFecha.addEventListener('change', actualizarFechaFormateada);
 
 if (token) {
   radiosRecienLlegados.forEach((radio) => {
@@ -155,12 +161,44 @@ async function guardarActa(evento) {
     mensajeActa.classList.add('exito');
     formulario.reset();
     actualizarCamposRecienLlegados();
+    actualizarFechaFormateada();
   } catch (error) {
     manejarErrorApi(error);
     mensajeActa.textContent = error.message || 'No se pudo guardar el acta.';
   } finally {
     botonGuardar.disabled = !puedeGuardarActa;
     botonGuardar.textContent = 'Guardar acta';
+  }
+}
+
+function actualizarFechaFormateada() {
+  if (!campoFecha.value) {
+    fechaFormateada.textContent = 'Selecciona una fecha.';
+    return;
+  }
+
+  const partes = campoFecha.value.split('-').map(Number);
+  const fecha = new Date(partes[0], partes[1] - 1, partes[2], 12);
+  const dia = new Intl.DateTimeFormat('es-ES', { weekday: 'long' }).format(fecha);
+  const mes = new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(fecha);
+  const capitalizar = (texto) => texto.charAt(0).toLocaleUpperCase('es-ES') + texto.slice(1);
+
+  fechaFormateada.textContent =
+    capitalizar(dia) + ', ' + partes[2] + ' - ' + capitalizar(mes) + ' - ' + partes[0];
+}
+
+async function cerrarSesion() {
+  botonCerrarSesion.disabled = true;
+  try {
+    if (token) {
+      await llamarAppsScript({ accion: 'cerrarSesion', token: token });
+    }
+  } catch (error) {
+    console.error('No se pudo revocar la sesión en el servidor.', error);
+    window.alert('La sesión se cerrará en este navegador, pero no se pudo confirmar el cierre en el servidor.');
+  } finally {
+    sessionStorage.removeItem('tokenAplicacion');
+    window.location.replace('index.html');
   }
 }
 
