@@ -1,4 +1,4 @@
-const URL_APPS_SCRIPT = 'PEGA_AQUI_LA_URL_DE_IMPLEMENTACION';
+const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbyopXinSK4M0Wja7N30_9l2OSUpDEJzRs7T3tagxHuVEub9QQ74ZTIYuCdPNc3_sUcpEQ/exec';
 const TIEMPO_LIMITE_MS = 15000;
 
 const formulario = document.getElementById('formulario');
@@ -16,11 +16,6 @@ formulario.action = URL_APPS_SCRIPT;
 formulario.addEventListener('submit', (evento) => {
   evento.preventDefault();
   mensaje.textContent = '';
-
-  if (URL_APPS_SCRIPT === 'PEGA_AQUI_LA_URL_DE_IMPLEMENTACION') {
-    mensaje.textContent = 'Falta configurar la URL de implementación de Apps Script.';
-    return;
-  }
 
   noncePendiente = crearNonce();
   campoNonce.value = noncePendiente;
