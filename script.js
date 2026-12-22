@@ -36,8 +36,8 @@ window.addEventListener('message', (evento) => {
   restablecerFormulario();
 
   if (evento.data.valida) {
-    document.getElementById('formulario-clave').classList.add('oculto');
-    document.getElementById('acceso-concedido').classList.remove('oculto');
+    sessionStorage.setItem('accesoVerificado', 'true');
+    window.location.replace('menu.html');
     return;
   }
 
