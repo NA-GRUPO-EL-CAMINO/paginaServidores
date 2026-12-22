@@ -40,12 +40,18 @@ function llamarAppsScript(parametros) {
     const recibirRespuesta = (evento) => {
       if (!ORIGEN_RESPUESTA.test(evento.origin) ||
           !evento.data ||
-          evento.data.nonce !== nonce ||
-          typeof evento.data.ok !== 'boolean') {
+          evento.data.nonce !== nonce) {
         return;
       }
 
       limpiar();
+      if (typeof evento.data.ok !== 'boolean') {
+        const error = new Error('Apps Script está desactualizado. Copia el nuevo Code.gs y vuelve a implementar la aplicación web.');
+        error.code = 'BACKEND_DESACTUALIZADO';
+        reject(error);
+        return;
+      }
+
       if (!evento.data.ok) {
         const error = new Error(evento.data.error || 'El servidor no pudo completar la solicitud.');
         error.code = evento.data.code || 'ERROR_SERVIDOR';

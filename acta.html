@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acta de reunión</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="api.js?v=3" defer></script>
+    <script src="acta.js?v=1" defer></script>
+  </head>
+  <body class="pagina-menu">
+    <header class="menu-header">
+      <nav class="menu-nav" aria-label="Navegación principal">
+        <a href="acta.html" aria-current="page">ACTA REUNION</a>
+        <a href="menu.html#estadisticas">ESTADISTICAS</a>
+      </nav>
+    </header>
+
+    <main class="menu-main">
+      <section class="menu-section">
+        <h1>ACTA REUNION</h1>
+        <form id="acta-form" class="formulario-acta">
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date" required>
+          </div>
+
+          <div class="campo">
+            <label for="coordinador">Coordinador/a</label>
+            <select id="coordinador" name="coordinador" required disabled>
+              <option value="">Cargando servidores...</option>
+            </select>
+            <p id="servidores-mensaje" class="mensaje" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="campo">
+            <label for="asistentes">Número de asistentes</label>
+            <input id="asistentes" name="asistentes" type="number" min="0" step="1" required>
+          </div>
+
+          <fieldset class="grupo-campo">
+            <legend>¿Hubo recién llegados?</legend>
+            <div class="opciones-radio">
+              <label><input name="hayRecienLlegados" type="radio" value="si" required> Sí</label>
+              <label><input name="hayRecienLlegados" type="radio" value="no" required> No</label>
+            </div>
+          </fieldset>
+
+          <div id="grupo-recien-llegados" class="campo" hidden>
+            <label for="cantidad-recien-llegados">Número de recién llegados (1 a 5)</label>
+            <input
+              id="cantidad-recien-llegados"
+              name="cantidadRecienLlegados"
+              type="number"
+              min="1"
+              max="5"
+              step="1"
+            >
+            <div id="campos-nombres" class="campos-nombres"></div>
+          </div>
+
+          <div class="campo">
+            <label for="septima">Séptima</label>
+            <input id="septima" name="septima" type="number" min="0" step="0.01" required>
+          </div>
+
+          <p id="acta-mensaje" class="mensaje" role="status" aria-live="polite"></p>
+          <button id="guardar-acta" type="submit" disabled>Guardar acta</button>
+        </form>
+      </section>
+    </main>
+    <iframe name="respuesta-gas" title="Respuesta del servidor" class="marco-oculto" aria-hidden="true" tabindex="-1"></iframe>
+  </body>
+</html>
