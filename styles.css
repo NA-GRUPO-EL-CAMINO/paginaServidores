@@ -724,6 +724,52 @@ a.dashboard-card:hover {
   line-height: 1.6;
 }
 
+.password-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 30px;
+  margin-top: 22px;
+  padding: 28px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgb(25 42 79 / 4%);
+}
+
+.password-card[hidden] {
+  display: none;
+}
+
+.password-card .eyebrow {
+  margin: 0 0 8px;
+  color: var(--turquesa);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.password-card h2 {
+  margin: 0 0 8px;
+  color: #1e2b47;
+  font-size: 20px;
+}
+
+.password-description {
+  margin: 0;
+  color: #77839a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.password-form {
+  display: grid;
+  gap: 14px;
+}
+
+.password-form .boton-principal {
+  margin-top: 0;
+}
+
 .tarjeta-enlace {
   display: inline-flex;
   align-items: center;
@@ -1478,6 +1524,12 @@ a.dashboard-card:hover .tarjeta-enlace span {
   .dashboard-card {
     min-height: 260px;
     padding: 21px;
+  }
+
+  .password-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px;
   }
 
   .pagina-acta {
