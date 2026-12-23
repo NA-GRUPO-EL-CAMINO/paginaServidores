@@ -942,56 +942,21 @@ a.dashboard-card:hover .tarjeta-enlace span {
   line-height: 1.45;
 }
 
-.selector-fecha {
-  position: relative;
+.campo input[type="date"] {
+  width: 100%;
   min-height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 13px;
-  overflow: hidden;
+  padding: 0 12px;
   border: 1px solid #dce2ed;
   border-radius: 10px;
   background: #fff;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  color: #17233e;
+  font-size: 14px;
 }
 
-.selector-fecha:focus-within {
+.campo input[type="date"]:focus {
   border-color: #5674bd;
+  outline: 0;
   box-shadow: 0 0 0 4px rgb(31 61 133 / 10%);
-}
-
-.fecha-formateada {
-  overflow: hidden;
-  color: #263552;
-  font-size: 13px;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.selector-fecha.sin-fecha .fecha-formateada {
-  color: #9aa4b6;
-  font-weight: 450;
-}
-
-.icono-calendario {
-  width: 19px;
-  height: 19px;
-  flex: 0 0 auto;
-  color: var(--azul);
-}
-
-.selector-fecha input[type="date"] {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 100%;
-  padding: 0;
-  opacity: 0;
-  cursor: pointer;
 }
 
 .entrada-monto {
@@ -1214,23 +1179,6 @@ a.dashboard-card:hover .tarjeta-enlace span {
   padding-top: 21px;
 }
 
-.formulario-estadisticas .campo input[type="date"] {
-  width: 100%;
-  min-height: 48px;
-  padding: 0 12px;
-  border: 1px solid #dce2ed;
-  border-radius: 10px;
-  background: #fff;
-  color: #17233e;
-  font-size: 14px;
-}
-
-.formulario-estadisticas .campo input[type="date"]:focus {
-  border-color: #5674bd;
-  outline: 0;
-  box-shadow: 0 0 0 4px rgb(31 61 133 / 10%);
-}
-
 .formulario-estadisticas-pie {
   grid-column: 1 / -1;
   display: flex;
@@ -1276,6 +1224,79 @@ a.dashboard-card:hover .tarjeta-enlace span {
   letter-spacing: -0.035em;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.analisis-card {
+  margin-top: 20px;
+  padding: 25px 28px;
+  border: 1px solid var(--borde);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 9px 28px rgb(25 42 79 / 5%);
+}
+
+.analisis-card .tabla-card-heading {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.analisis-card .tabla-card-heading .eyebrow {
+  margin-bottom: 7px;
+  color: var(--turquesa);
+}
+
+.analisis-card .tabla-card-heading h2 {
+  margin: 0;
+  color: #22304c;
+  font-size: 17px;
+}
+
+.nota-analisis {
+  margin: 15px 0;
+  color: #77839a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.tabla-analisis-scroll {
+  max-height: 480px;
+  overflow: auto;
+}
+
+.tabla-analisis {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-analisis th,
+.tabla-analisis td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tabla-analisis thead th {
+  position: sticky;
+  top: 0;
+  background: #f7f8fc;
+  color: #77839a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.tabla-analisis tbody th {
+  color: #35435e;
+  font-weight: 650;
+}
+
+.tabla-analisis td {
+  color: #35435e;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 .grafico-card {
@@ -1939,6 +1960,7 @@ a.dashboard-card:hover .tarjeta-enlace span {
   }
 
   .estadisticas-filtros,
+  .analisis-card,
   .grafico-card {
     padding: 20px 17px;
   }

@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1f3d85">
     <title>Estadísticas | NA El Camino</title>
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=8">
     <script src="api.js?v=5" defer></script>
-    <script src="estadisticas.js?v=1" defer></script>
+    <script src="estadisticas.js?v=2" defer></script>
   </head>
   <body class="pagina-app">
     <header class="app-header">
@@ -118,6 +118,30 @@
             <strong id="total-aniversarios">0</strong>
           </article>
         </div>
+
+        <section class="analisis-card" aria-labelledby="titulo-analisis">
+          <div class="tabla-card-heading">
+            <div>
+              <p class="eyebrow">ANÁLISIS DESCRIPTIVO</p>
+              <h2 id="titulo-analisis">Análisis de los indicadores</h2>
+            </div>
+          </div>
+          <p class="nota-analisis">Calculado por día con acta dentro del periodo. El nivel de confianza es el margen de error del 95% para la media.</p>
+          <div class="tabla-analisis-scroll">
+            <table class="tabla-analisis">
+              <thead>
+                <tr>
+                  <th scope="col">Estadística</th>
+                  <th scope="col">Asistentes</th>
+                  <th scope="col">Recién llegados</th>
+                  <th scope="col">Séptima</th>
+                  <th scope="col">Aniversarios</th>
+                </tr>
+              </thead>
+              <tbody id="filas-analisis"></tbody>
+            </table>
+          </div>
+        </section>
 
         <section class="grafico-card" aria-labelledby="titulo-grafico">
           <div class="tabla-card-heading">

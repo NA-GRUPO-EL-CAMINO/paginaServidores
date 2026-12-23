@@ -20,8 +20,6 @@ const cantidadAniversarios = document.getElementById('cantidad-aniversarios');
 const errorCantidadAniversarios = document.getElementById('error-cantidad-aniversarios');
 const camposAniversarios = document.getElementById('campos-aniversarios');
 const campoFecha = document.getElementById('fecha');
-const fechaFormateada = document.getElementById('fecha-formateada');
-const selectorFecha = campoFecha.closest('.selector-fecha');
 const botonCerrarSesion = document.getElementById('cerrar-sesion');
 const textoBotonGuardar = document.getElementById('guardar-texto');
 let puedeGuardarActa = false;
@@ -40,8 +38,6 @@ const OPCIONES_LLAVEROS = [
 ];
 
 botonCerrarSesion.addEventListener('click', cerrarSesion);
-campoFecha.addEventListener('change', actualizarFechaFormateada);
-actualizarFechaFormateada();
 
 if (token) {
   radiosRecienLlegados.forEach((radio) => {
@@ -430,7 +426,6 @@ async function guardarActa(evento) {
     selectCoordinador.value = coordinadorGuardado;
     actualizarCamposRecienLlegados();
     actualizarCamposAniversarios();
-    actualizarFechaFormateada();
   } catch (error) {
     manejarErrorApi(error);
     mensajeActa.textContent = error.message || 'No se pudo guardar el acta.';
@@ -438,24 +433,6 @@ async function guardarActa(evento) {
     botonGuardar.disabled = !puedeGuardarActa;
     textoBotonGuardar.textContent = 'Guardar acta';
   }
-}
-
-function actualizarFechaFormateada() {
-  if (!campoFecha.value) {
-    selectorFecha.classList.add('sin-fecha');
-    fechaFormateada.textContent = 'Selecciona una fecha';
-    return;
-  }
-
-  const partes = campoFecha.value.split('-').map(Number);
-  const fecha = new Date(partes[0], partes[1] - 1, partes[2], 12);
-  const dia = new Intl.DateTimeFormat('es-ES', { weekday: 'long' }).format(fecha);
-  const mes = new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(fecha).toLocaleLowerCase('es-ES');
-  const capitalizar = (texto) => texto.charAt(0).toLocaleUpperCase('es-ES') + texto.slice(1);
-
-  selectorFecha.classList.remove('sin-fecha');
-  fechaFormateada.textContent =
-    capitalizar(dia) + ', ' + partes[2] + ' - ' + mes + ' - ' + partes[0];
 }
 
 async function cerrarSesion() {

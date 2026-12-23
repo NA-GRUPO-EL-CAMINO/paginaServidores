@@ -12,6 +12,7 @@ const resultadosEstadisticas = document.getElementById('resultados-estadisticas'
 const contenedorGrafico = document.getElementById('contenedor-grafico');
 const mensajeGrafico = document.getElementById('mensaje-grafico');
 const filasEstadisticas = document.getElementById('filas-estadisticas');
+const filasAnalisis = document.getElementById('filas-analisis');
 const encabezadoMetrica = document.getElementById('encabezado-metrica');
 const tituloGrafico = document.getElementById('titulo-grafico');
 const rangoGrafico = document.getElementById('rango-grafico');
@@ -34,6 +35,23 @@ const COLORES_GRAFICO = [
   '#8a6bb6',
   '#75a85b',
   '#a4afbd'
+];
+
+const FILAS_ANALISIS = [
+  { clave: 'media', nombre: 'Media' },
+  { clave: 'errorTipico', nombre: 'Error típico' },
+  { clave: 'mediana', nombre: 'Mediana' },
+  { clave: 'moda', nombre: 'Moda' },
+  { clave: 'desviacionEstandar', nombre: 'Desviación estándar' },
+  { clave: 'varianzaMuestra', nombre: 'Varianza de la muestra' },
+  { clave: 'curtosis', nombre: 'Curtosis' },
+  { clave: 'asimetria', nombre: 'Coeficiente de asimetría' },
+  { clave: 'rango', nombre: 'Rango' },
+  { clave: 'minimo', nombre: 'Mínimo' },
+  { clave: 'maximo', nombre: 'Máximo' },
+  { clave: 'suma', nombre: 'Suma' },
+  { clave: 'cuenta', nombre: 'Cuenta' },
+  { clave: 'confianza95', nombre: 'Nivel de confianza (95,0%)' }
 ];
 
 if (!token) {
@@ -79,6 +97,7 @@ async function cargarEstadisticas(evento) {
     rangoGrafico.textContent =
       formatearFecha(fechaInicio) + ' – ' + formatearFecha(fechaFin);
     actualizarTotales();
+    actualizarAnalisis();
     renderizarResultados();
     mensajeEstadisticas.textContent = diasEstadisticas.length
       ? 'Estadísticas actualizadas.'
@@ -118,6 +137,222 @@ function actualizarTotales() {
     document.getElementById(METRICAS[metrica].totalId).textContent =
       formatearValor(metrica, total);
   });
+}
+
+function actualizarAnalisis() {
+  const analisisPorMetrica = {};
+  Object.keys(METRICAS).forEach((metrica) => {
+    analisisPorMetrica[metrica] = calcularAnalisisDescriptivo(
+      diasEstadisticas.map((dia) => dia[metrica])
+    );
+  });
+
+  filasAnalisis.replaceChildren();
+  FILAS_ANALISIS.forEach((estadistica) => {
+    const fila = document.createElement('tr');
+    const encabezado = document.createElement('th');
+    encabezado.scope = 'row';
+    encabezado.textContent = estadistica.nombre;
+    fila.appendChild(encabezado);
+
+    Object.keys(METRICAS).forEach((metrica) => {
+      const celda = document.createElement('td');
+      const valor = analisisPorMetrica[metrica][estadistica.clave];
+      celda.textContent = valor == null
+        ? '—'
+        : formatearValorAnalisis(estadistica.clave, valor);
+      fila.appendChild(celda);
+    });
+    filasAnalisis.appendChild(fila);
+  });
+}
+
+function calcularAnalisisDescriptivo(valores) {
+  const cuenta = valores.length;
+  const suma = valores.reduce((total, valor) => total + valor, 0);
+  const media = cuenta ? suma / cuenta : null;
+  const ordenados = valores.slice().sort((primero, segundo) => primero - segundo);
+  const mediana = !cuenta
+    ? null
+    : cuenta % 2
+      ? ordenados[(cuenta - 1) / 2]
+      : (ordenados[cuenta / 2 - 1] + ordenados[cuenta / 2]) / 2;
+  const frecuencias = new Map();
+  valores.forEach((valor) => frecuencias.set(valor, (frecuencias.get(valor) || 0) + 1));
+  let moda = null;
+  let frecuenciaModa = 1;
+  frecuencias.forEach((frecuencia, valor) => {
+    if (frecuencia > frecuenciaModa ||
+        (frecuencia === frecuenciaModa && moda !== null && valor < moda)) {
+      moda = valor;
+      frecuenciaModa = frecuencia;
+    }
+  });
+
+  let varianzaMuestra = null;
+  let desviacionEstandar = null;
+  let errorTipico = null;
+  let asimetria = null;
+  let curtosis = null;
+  let confianza95 = null;
+  if (cuenta > 1) {
+    const sumaCuadrados = valores.reduce((total, valor) => total + Math.pow(valor - media, 2), 0);
+    varianzaMuestra = sumaCuadrados / (cuenta - 1);
+    desviacionEstandar = Math.sqrt(varianzaMuestra);
+    errorTipico = desviacionEstandar / Math.sqrt(cuenta);
+    confianza95 = valorCriticoT(0.975, cuenta - 1) * errorTipico;
+
+    if (cuenta > 2 && desviacionEstandar > 0) {
+      const sumaCubosNormalizados = valores.reduce((total, valor) =>
+        total + Math.pow((valor - media) / desviacionEstandar, 3), 0);
+      asimetria = cuenta * sumaCubosNormalizados / ((cuenta - 1) * (cuenta - 2));
+    }
+    if (cuenta > 3 && varianzaMuestra > 0) {
+      const sumaCuartasNormalizadas = valores.reduce((total, valor) =>
+        total + Math.pow((valor - media) / desviacionEstandar, 4), 0);
+      curtosis =
+        cuenta * (cuenta + 1) * sumaCuartasNormalizadas /
+          ((cuenta - 1) * (cuenta - 2) * (cuenta - 3)) -
+        3 * Math.pow(cuenta - 1, 2) / ((cuenta - 2) * (cuenta - 3));
+    }
+  }
+
+  return {
+    media: media,
+    errorTipico: errorTipico,
+    mediana: mediana,
+    moda: moda,
+    desviacionEstandar: desviacionEstandar,
+    varianzaMuestra: varianzaMuestra,
+    curtosis: curtosis,
+    asimetria: asimetria,
+    rango: cuenta ? ordenados[cuenta - 1] - ordenados[0] : null,
+    minimo: cuenta ? ordenados[0] : null,
+    maximo: cuenta ? ordenados[cuenta - 1] : null,
+    suma: suma,
+    cuenta: cuenta,
+    confianza95: confianza95
+  };
+}
+
+function valorCriticoT(probabilidad, gradosLibertad) {
+  let inferior = 0;
+  let superior = 1;
+  while (distribucionT(superior, gradosLibertad) < probabilidad && superior < 1000000) {
+    superior *= 2;
+  }
+
+  for (let iteracion = 0; iteracion < 80; iteracion++) {
+    const medio = (inferior + superior) / 2;
+    if (distribucionT(medio, gradosLibertad) < probabilidad) {
+      inferior = medio;
+    } else {
+      superior = medio;
+    }
+  }
+  return (inferior + superior) / 2;
+}
+
+function distribucionT(valor, gradosLibertad) {
+  const x = gradosLibertad / (gradosLibertad + valor * valor);
+  return 1 - 0.5 * betaRegularizada(x, gradosLibertad / 2, 0.5);
+}
+
+function betaRegularizada(x, a, b) {
+  if (x <= 0) {
+    return 0;
+  }
+  if (x >= 1) {
+    return 1;
+  }
+
+  const factor = Math.exp(
+    logGamma(a + b) - logGamma(a) - logGamma(b) +
+    a * Math.log(x) + b * Math.log1p(-x)
+  );
+  if (x < (a + 1) / (a + b + 2)) {
+    return factor * fraccionContinuaBeta(x, a, b) / a;
+  }
+  return 1 - factor * fraccionContinuaBeta(1 - x, b, a) / b;
+}
+
+function fraccionContinuaBeta(x, a, b) {
+  const maxIteraciones = 200;
+  const tolerancia = 3e-14;
+  const minimo = 1e-300;
+  const suma = a + b;
+  const aMasUno = a + 1;
+  const aMenosUno = a - 1;
+  let c = 1;
+  let d = 1 - suma * x / aMasUno;
+  if (Math.abs(d) < minimo) {
+    d = minimo;
+  }
+  d = 1 / d;
+  let resultado = d;
+
+  for (let m = 1; m <= maxIteraciones; m++) {
+    const dosM = 2 * m;
+    let coeficiente = m * (b - m) * x / ((aMenosUno + dosM) * (a + dosM));
+    d = 1 + coeficiente * d;
+    if (Math.abs(d) < minimo) {
+      d = minimo;
+    }
+    c = 1 + coeficiente / c;
+    if (Math.abs(c) < minimo) {
+      c = minimo;
+    }
+    d = 1 / d;
+    resultado *= d * c;
+
+    coeficiente = -(a + m) * (suma + m) * x / ((a + dosM) * (aMasUno + dosM));
+    d = 1 + coeficiente * d;
+    if (Math.abs(d) < minimo) {
+      d = minimo;
+    }
+    c = 1 + coeficiente / c;
+    if (Math.abs(c) < minimo) {
+      c = minimo;
+    }
+    d = 1 / d;
+    const cambio = d * c;
+    resultado *= cambio;
+    if (Math.abs(cambio - 1) < tolerancia) {
+      break;
+    }
+  }
+  return resultado;
+}
+
+function logGamma(valor) {
+  const coeficientes = [
+    676.5203681218851,
+    -1259.1392167224028,
+    771.3234287776531,
+    -176.6150291621406,
+    12.507343278686905,
+    -0.13857109526572012,
+    9.984369578019572e-6,
+    1.5056327351493116e-7
+  ];
+  if (valor < 0.5) {
+    return Math.log(Math.PI) - Math.log(Math.sin(Math.PI * valor)) - logGamma(1 - valor);
+  }
+  const z = valor - 1;
+  let suma = 0.9999999999998099;
+  coeficientes.forEach((coeficiente, indice) => {
+    suma += coeficiente / (z + indice + 1);
+  });
+  const t = z + coeficientes.length - 0.5;
+  return 0.5 * Math.log(2 * Math.PI) +
+    (z + 0.5) * Math.log(t) - t + Math.log(suma);
+}
+
+function formatearValorAnalisis(clave, valor) {
+  const formato = new Intl.NumberFormat('es-MX', {
+    maximumFractionDigits: clave === 'cuenta' ? 0 : 4
+  }).format(valor);
+  return clave === 'confianza95' ? '±' + formato : formato;
 }
 
 function renderizarResultados() {
