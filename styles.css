@@ -1266,6 +1266,26 @@ a.dashboard-card:hover .tarjeta-enlace span {
   line-height: 1.5;
 }
 
+.metrica-activa {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 15px 0 0;
+  color: #77839a;
+  font-size: 12px;
+}
+
+.metrica-activa strong {
+  color: var(--color-metrica, var(--azul));
+}
+
+.muestra-metrica {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
 .tabla-analisis-scroll {
   max-height: 480px;
   overflow: auto;
@@ -1273,9 +1293,9 @@ a.dashboard-card:hover .tarjeta-enlace span {
 
 .tabla-analisis {
   width: 100%;
-  min-width: 760px;
+  min-width: 925px;
   border-collapse: collapse;
-  text-align: left;
+  table-layout: fixed;
 }
 
 .tabla-analisis th,
@@ -1283,7 +1303,17 @@ a.dashboard-card:hover .tarjeta-enlace span {
   padding: 11px 12px;
   border-bottom: 1px solid #edf0f5;
   font-size: 12px;
-  white-space: nowrap;
+}
+
+.tabla-analisis thead th:first-child,
+.tabla-analisis tbody th {
+  width: 245px;
+  text-align: left;
+}
+
+.tabla-analisis thead th:not(:first-child) {
+  width: 170px;
+  text-align: center;
 }
 
 .tabla-analisis thead th {
@@ -1294,17 +1324,45 @@ a.dashboard-card:hover .tarjeta-enlace span {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.04em;
+  line-height: 1.4;
+  white-space: normal;
 }
 
 .tabla-analisis tbody th {
   color: #35435e;
   font-weight: 650;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.nombre-estadistica,
+.descripcion-estadistica {
+  display: block;
+}
+
+.descripcion-estadistica {
+  margin-top: 4px;
+  color: #8792a6;
+  font-size: 10px;
+  font-weight: 450;
+  line-height: 1.4;
 }
 
 .tabla-analisis td {
   color: #35435e;
   font-variant-numeric: tabular-nums;
-  text-align: right;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tabla-analisis .metrica-seleccionada-columna {
+  background: var(--color-metrica-fondo, #edf2ff);
+  color: var(--color-metrica, var(--azul));
+  font-weight: 750;
+}
+
+.tabla-analisis thead .metrica-seleccionada-columna {
+  box-shadow: inset 0 -2px 0 var(--color-metrica, var(--azul));
 }
 
 .grafico-card {
@@ -1320,6 +1378,13 @@ a.dashboard-card:hover .tarjeta-enlace span {
   color: #77839a;
   font-size: 13px;
   text-align: center;
+}
+
+.nota-grafico {
+  margin: 16px 0 -8px;
+  color: #8792a6;
+  font-size: 11px;
+  line-height: 1.45;
 }
 
 .contenedor-grafico {
@@ -1358,20 +1423,28 @@ a.dashboard-card:hover .tarjeta-enlace span {
   text-anchor: middle;
 }
 
+.etiqueta-valor-grafico {
+  fill: var(--color-metrica, var(--azul));
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 750;
+  text-anchor: middle;
+}
+
 .barra-estadistica {
-  fill: #1f3d85;
+  fill: var(--color-metrica, #1f3d85);
 }
 
 .linea-estadistica {
   fill: none;
-  stroke: #1f3d85;
+  stroke: var(--color-metrica, #1f3d85);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 3;
 }
 
 .punto-estadistica {
-  fill: #16a995;
+  fill: var(--color-metrica, #16a995);
   stroke: #fff;
   stroke-width: 2;
 }
@@ -1427,6 +1500,18 @@ a.dashboard-card:hover .tarjeta-enlace span {
   font-variant-numeric: tabular-nums;
 }
 
+.valores-leyenda-dona {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+
+.leyenda-dona li .valores-leyenda-dona small {
+  color: #8792a6;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
 .muestra-dona {
   width: 9px;
   height: 9px;
@@ -1468,8 +1553,8 @@ a.dashboard-card:hover .tarjeta-enlace span {
   color: #35435e;
 }
 
-.tabla-estadisticas th:last-child,
-.tabla-estadisticas td:last-child {
+.tabla-estadisticas th:nth-child(n + 2),
+.tabla-estadisticas td:nth-child(n + 2) {
   text-align: right;
 }
 

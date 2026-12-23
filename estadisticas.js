@@ -16,13 +16,37 @@ const filasAnalisis = document.getElementById('filas-analisis');
 const encabezadoMetrica = document.getElementById('encabezado-metrica');
 const tituloGrafico = document.getElementById('titulo-grafico');
 const rangoGrafico = document.getElementById('rango-grafico');
+const etiquetaMetricaActiva = document.getElementById('metrica-activa');
+const muestraMetricaActiva = document.querySelector('.muestra-metrica');
 let diasEstadisticas = null;
+let solicitudEnCurso = false;
+let recargarAlTerminar = false;
 
 const METRICAS = {
-  asistentes: { nombre: 'Asistentes', totalId: 'total-asistentes' },
-  recienLlegados: { nombre: 'Recién llegados', totalId: 'total-recien-llegados' },
-  septima: { nombre: 'Séptima', totalId: 'total-septima' },
-  aniversarios: { nombre: 'Aniversarios', totalId: 'total-aniversarios' }
+  asistentes: {
+    nombre: 'Asistentes',
+    totalId: 'total-asistentes',
+    color: '#1f3d85',
+    colorFondo: '#edf2ff'
+  },
+  recienLlegados: {
+    nombre: 'Recién llegados',
+    totalId: 'total-recien-llegados',
+    color: '#16a995',
+    colorFondo: '#e8f7f3'
+  },
+  septima: {
+    nombre: 'Séptima',
+    totalId: 'total-septima',
+    color: '#e8a23b',
+    colorFondo: '#fff4df'
+  },
+  aniversarios: {
+    nombre: 'Aniversarios',
+    totalId: 'total-aniversarios',
+    color: '#8a6bb6',
+    colorFondo: '#f1ebf8'
+  }
 };
 
 const COLORES_GRAFICO = [
@@ -38,46 +62,77 @@ const COLORES_GRAFICO = [
 ];
 
 const FILAS_ANALISIS = [
-  { clave: 'media', nombre: 'Media' },
-  { clave: 'errorTipico', nombre: 'Error típico' },
-  { clave: 'mediana', nombre: 'Mediana' },
-  { clave: 'moda', nombre: 'Moda' },
-  { clave: 'desviacionEstandar', nombre: 'Desviación estándar' },
-  { clave: 'varianzaMuestra', nombre: 'Varianza de la muestra' },
-  { clave: 'curtosis', nombre: 'Curtosis' },
-  { clave: 'asimetria', nombre: 'Coeficiente de asimetría' },
-  { clave: 'rango', nombre: 'Rango' },
-  { clave: 'minimo', nombre: 'Mínimo' },
-  { clave: 'maximo', nombre: 'Máximo' },
-  { clave: 'suma', nombre: 'Suma' },
-  { clave: 'cuenta', nombre: 'Cuenta' },
-  { clave: 'confianza95', nombre: 'Nivel de confianza (95,0%)' }
+  { clave: 'media', nombre: 'Media', descripcion: 'Promedio de los valores diarios.' },
+  { clave: 'errorTipico', nombre: 'Error típico', descripcion: 'Precisión estimada de la media (desviación / √cuenta).' },
+  { clave: 'mediana', nombre: 'Mediana', descripcion: 'Valor central al ordenar los días.' },
+  { clave: 'moda', nombre: 'Moda', descripcion: 'Valor que más se repite; sin repeticiones no hay moda.' },
+  { clave: 'desviacionEstandar', nombre: 'Desviación estándar', descripcion: 'Dispersión diaria respecto a la media.' },
+  { clave: 'varianzaMuestra', nombre: 'Varianza de la muestra', descripcion: 'Dispersión al cuadrado, calculada como muestra.' },
+  { clave: 'curtosis', nombre: 'Curtosis', descripcion: 'Positiva: colas más pesadas; negativa: más ligeras que una normal.' },
+  { clave: 'asimetria', nombre: 'Coeficiente de asimetría', descripcion: 'Positiva: cola hacia la derecha; negativa: hacia la izquierda.' },
+  { clave: 'rango', nombre: 'Rango', descripcion: 'Diferencia entre el máximo y el mínimo.' },
+  { clave: 'minimo', nombre: 'Mínimo', descripcion: 'El menor valor diario del periodo.' },
+  { clave: 'maximo', nombre: 'Máximo', descripcion: 'El mayor valor diario del periodo.' },
+  { clave: 'suma', nombre: 'Suma', descripcion: 'Total acumulado durante el periodo.' },
+  { clave: 'cuenta', nombre: 'Cuenta', descripcion: 'Número de días con acta dentro del periodo.' },
+  { clave: 'confianza95', nombre: 'Nivel de confianza (95,0%)', descripcion: 'Margen de error de la media; intervalo: media ± margen.' }
 ];
 
 if (!token) {
   window.location.replace('index.html');
 } else {
   botonCerrarSesion.addEventListener('click', cerrarSesion);
-  formularioEstadisticas.addEventListener('submit', cargarEstadisticas);
-  selectorMetrica.addEventListener('change', renderizarResultados);
+  formularioEstadisticas.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    cargarEstadisticas();
+  });
+  campoFechaInicio.addEventListener('change', actualizarPorCambioFecha);
+  campoFechaFin.addEventListener('change', actualizarPorCambioFecha);
+  selectorMetrica.addEventListener('change', () => {
+    marcarMetricaSeleccionada(selectorMetrica.value);
+    renderizarResultados();
+  });
   selectorGrafico.addEventListener('change', renderizarResultados);
 }
 
-async function cargarEstadisticas(evento) {
-  evento.preventDefault();
+function actualizarPorCambioFecha() {
+  if (!campoFechaInicio.value || !campoFechaFin.value) {
+    if (solicitudEnCurso) {
+      recargarAlTerminar = true;
+    }
+    diasEstadisticas = null;
+    resultadosEstadisticas.hidden = true;
+    mensajeEstadisticas.textContent = 'Selecciona fecha de inicio y fecha de fin para actualizar los resultados.';
+    mensajeEstadisticas.classList.remove('exito');
+    return;
+  }
+  cargarEstadisticas();
+}
+
+async function cargarEstadisticas() {
+  if (solicitudEnCurso) {
+    recargarAlTerminar = true;
+    return;
+  }
+
   mensajeEstadisticas.textContent = '';
   mensajeEstadisticas.classList.remove('exito');
 
   const fechaInicio = campoFechaInicio.value;
   const fechaFin = campoFechaFin.value;
+  diasEstadisticas = null;
+  resultadosEstadisticas.hidden = true;
+  if (!fechaInicio || !fechaFin) {
+    mensajeEstadisticas.textContent = 'Selecciona fecha de inicio y fecha de fin.';
+    return;
+  }
   if (fechaInicio > fechaFin) {
     mensajeEstadisticas.textContent = 'La fecha de inicio no puede ser posterior a la fecha de fin.';
     campoFechaInicio.focus();
     return;
   }
 
-  diasEstadisticas = null;
-  resultadosEstadisticas.hidden = true;
+  solicitudEnCurso = true;
   botonEstadisticas.disabled = true;
   textoBotonEstadisticas.textContent = 'Consultando…';
   try {
@@ -90,6 +145,10 @@ async function cargarEstadisticas(evento) {
 
     if (!Array.isArray(respuesta.dias)) {
       throw new Error('El servidor devolvió datos incompletos para las estadísticas.');
+    }
+    if (campoFechaInicio.value !== fechaInicio || campoFechaFin.value !== fechaFin) {
+      recargarAlTerminar = true;
+      return;
     }
 
     diasEstadisticas = respuesta.dias.map(validarDiaEstadistico);
@@ -112,8 +171,13 @@ async function cargarEstadisticas(evento) {
     }
     mensajeEstadisticas.textContent = error.message || 'No se pudieron cargar las estadísticas.';
   } finally {
+    solicitudEnCurso = false;
     botonEstadisticas.disabled = false;
     textoBotonEstadisticas.textContent = 'Mostrar estadísticas';
+    if (recargarAlTerminar) {
+      recargarAlTerminar = false;
+      cargarEstadisticas();
+    }
   }
 }
 
@@ -152,11 +216,22 @@ function actualizarAnalisis() {
     const fila = document.createElement('tr');
     const encabezado = document.createElement('th');
     encabezado.scope = 'row';
-    encabezado.textContent = estadistica.nombre;
+    const metricaActiva = selectorMetrica.value;
+    const nombre = document.createElement('span');
+    nombre.className = 'nombre-estadistica';
+    nombre.textContent = estadistica.nombre;
+    const descripcion = document.createElement('small');
+    descripcion.className = 'descripcion-estadistica';
+    descripcion.textContent = estadistica.descripcion;
+    encabezado.append(nombre, descripcion);
     fila.appendChild(encabezado);
 
     Object.keys(METRICAS).forEach((metrica) => {
       const celda = document.createElement('td');
+      celda.dataset.metrica = metrica;
+      if (metrica === metricaActiva) {
+        celda.classList.add('metrica-seleccionada-columna');
+      }
       const valor = analisisPorMetrica[metrica][estadistica.clave];
       celda.textContent = valor == null
         ? '—'
@@ -165,6 +240,7 @@ function actualizarAnalisis() {
     });
     filasAnalisis.appendChild(fila);
   });
+  marcarMetricaSeleccionada(selectorMetrica.value);
 }
 
 function calcularAnalisisDescriptivo(valores) {
@@ -363,8 +439,9 @@ function renderizarResultados() {
   const metrica = selectorMetrica.value;
   const tipoGrafico = selectorGrafico.value;
   const nombreMetrica = METRICAS[metrica].nombre;
+  marcarMetricaSeleccionada(metrica);
   tituloGrafico.textContent = nombreMetrica;
-  encabezadoMetrica.textContent = nombreMetrica;
+  encabezadoMetrica.textContent = 'Frecuencia de ' + nombreMetrica;
   contenedorGrafico.replaceChildren();
   mensajeGrafico.hidden = true;
   filasEstadisticas.replaceChildren();
@@ -389,13 +466,16 @@ function renderizarResultados() {
 }
 
 function llenarTablaEstadisticas(series, metrica) {
+  const total = series.reduce((suma, dato) => suma + dato.valor, 0);
   series.forEach((dato) => {
     const fila = document.createElement('tr');
     const fecha = document.createElement('td');
     fecha.textContent = formatearFecha(dato.fecha);
     const valor = document.createElement('td');
     valor.textContent = formatearValor(metrica, dato.valor);
-    fila.append(fecha, valor);
+    const porcentaje = document.createElement('td');
+    porcentaje.textContent = formatearPorcentaje(dato.valor, total);
+    fila.append(fecha, valor, porcentaje);
     filasEstadisticas.appendChild(fila);
   });
 }
@@ -407,6 +487,7 @@ function renderizarGraficoCartesiano(series, metrica, nombreMetrica, tipoGrafico
   const anchoGrafico = ancho - margen.izquierda - margen.derecha;
   const altoGrafico = alto - margen.arriba - margen.abajo;
   const valorMaximo = Math.max(1, ...series.map((dato) => dato.valor));
+  const total = series.reduce((suma, dato) => suma + dato.valor, 0);
   const svg = crearSvg(ancho, alto, nombreMetrica + ' por fecha');
 
   for (let indice = 0; indice <= 4; indice++) {
@@ -446,9 +527,16 @@ function renderizarGraficoCartesiano(series, metrica, nombreMetrica, tipoGrafico
         rx: 4,
         class: 'barra-estadistica'
       });
-      barra.appendChild(crearSvgElemento('title', {}, formatearFecha(dato.fecha) + ': ' +
-        formatearValor(metrica, dato.valor)));
+      barra.appendChild(crearSvgElemento('title', {}, descripcionDatoGrafico(dato, metrica, total)));
       svg.appendChild(barra);
+      if (series.length <= 12) {
+        svg.appendChild(crearTextoSvg(
+          puntoX(indice),
+          Math.max(14, margen.arriba + altoGrafico - altura - 9),
+          etiquetaDatoGrafico(dato, metrica, total),
+          'etiqueta-valor-grafico'
+        ));
+      }
     });
   } else {
     const puntos = series.map((dato, indice) =>
@@ -464,9 +552,16 @@ function renderizarGraficoCartesiano(series, metrica, nombreMetrica, tipoGrafico
         r: 5,
         class: 'punto-estadistica'
       });
-      punto.appendChild(crearSvgElemento('title', {}, formatearFecha(dato.fecha) + ': ' +
-        formatearValor(metrica, dato.valor)));
+      punto.appendChild(crearSvgElemento('title', {}, descripcionDatoGrafico(dato, metrica, total)));
       svg.appendChild(punto);
+      if (series.length <= 12) {
+        svg.appendChild(crearTextoSvg(
+          puntoX(indice),
+          Math.max(12, puntoY(dato.valor) - 12),
+          etiquetaDatoGrafico(dato, metrica, total),
+          'etiqueta-valor-grafico'
+        ));
+      }
     });
   }
 
@@ -508,6 +603,9 @@ function renderizarDona(series, metrica, nombreMetrica) {
   }
 
   const total = principales.reduce((suma, dato) => suma + dato.valor, 0);
+  const colores = [METRICAS[metrica].color].concat(
+    COLORES_GRAFICO.filter((color) => color !== METRICAS[metrica].color)
+  );
   const svg = crearSvg(360, 360, 'Distribución de ' + nombreMetrica + ' por fecha');
   const centro = 180;
   const radioExterior = 138;
@@ -520,7 +618,7 @@ function renderizarDona(series, metrica, nombreMetrica) {
       cy: centro,
       r: radioExterior,
       class: 'segmento-dona',
-      fill: COLORES_GRAFICO[0]
+      fill: colores[0]
     }));
     svg.appendChild(crearSvgElemento('circle', {
       cx: centro,
@@ -533,11 +631,11 @@ function renderizarDona(series, metrica, nombreMetrica) {
       const anguloSiguiente = anguloActual + dato.valor / total * 360;
       const segmento = crearSvgElemento('path', {
         d: crearRutaDona(centro, radioExterior, radioInterior, anguloActual, anguloSiguiente),
-        fill: COLORES_GRAFICO[indice % COLORES_GRAFICO.length],
+        fill: colores[indice % colores.length],
         class: 'segmento-dona'
       });
-      segmento.appendChild(crearSvgElemento('title', {}, dato.etiqueta + ': ' +
-        formatearValor(metrica, dato.valor)));
+      segmento.appendChild(crearSvgElemento('title', {}, dato.etiqueta + ' — ' +
+        formatearValor(metrica, dato.valor) + ' (' + formatearPorcentaje(dato.valor, total) + ')'));
       svg.appendChild(segmento);
       anguloActual = anguloSiguiente;
     });
@@ -556,17 +654,51 @@ function renderizarDona(series, metrica, nombreMetrica) {
     const elemento = document.createElement('li');
     const muestra = document.createElement('span');
     muestra.className = 'muestra-dona';
-    muestra.style.backgroundColor = COLORES_GRAFICO[indice % COLORES_GRAFICO.length];
+    muestra.style.backgroundColor = colores[indice % colores.length];
     muestra.setAttribute('aria-hidden', 'true');
     const nombre = document.createElement('span');
     nombre.textContent = dato.etiqueta;
-    const valor = document.createElement('strong');
-    valor.textContent = formatearValor(metrica, dato.valor);
-    elemento.append(muestra, nombre, valor);
+    const valores = document.createElement('span');
+    valores.className = 'valores-leyenda-dona';
+    const frecuencia = document.createElement('strong');
+    frecuencia.textContent = formatearValor(metrica, dato.valor);
+    const porcentaje = document.createElement('small');
+    porcentaje.textContent = formatearPorcentaje(dato.valor, total);
+    valores.append(frecuencia, porcentaje);
+    elemento.append(muestra, nombre, valores);
     leyenda.appendChild(elemento);
   });
   distribucion.appendChild(leyenda);
   contenedorGrafico.appendChild(distribucion);
+}
+
+function marcarMetricaSeleccionada(metrica) {
+  const seleccion = METRICAS[metrica];
+  const tablaAnalisis = filasAnalisis.closest('table');
+  etiquetaMetricaActiva.textContent = METRICAS[metrica].nombre;
+  muestraMetricaActiva.style.backgroundColor = seleccion.color;
+  contenedorGrafico.style.setProperty('--color-metrica', seleccion.color);
+  tablaAnalisis.style.setProperty('--color-metrica', seleccion.color);
+  tablaAnalisis.style.setProperty('--color-metrica-fondo', seleccion.colorFondo);
+  tablaAnalisis.querySelectorAll('[data-metrica]').forEach((elemento) => {
+    elemento.classList.toggle('metrica-seleccionada-columna', elemento.dataset.metrica === metrica);
+  });
+}
+
+function etiquetaDatoGrafico(dato, metrica, total) {
+  return formatearValor(metrica, dato.valor) + ' · ' + formatearPorcentaje(dato.valor, total);
+}
+
+function descripcionDatoGrafico(dato, metrica, total) {
+  return formatearFecha(dato.fecha) + ' — Frecuencia: ' +
+    formatearValor(metrica, dato.valor) + ' — Porcentaje: ' + formatearPorcentaje(dato.valor, total);
+}
+
+function formatearPorcentaje(valor, total) {
+  return new Intl.NumberFormat('es-MX', {
+    style: 'percent',
+    maximumFractionDigits: 1
+  }).format(total > 0 ? valor / total : 0);
 }
 
 function crearRutaDona(centro, radioExterior, radioInterior, anguloInicio, anguloFin) {
