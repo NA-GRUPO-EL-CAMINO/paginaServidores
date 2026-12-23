@@ -953,6 +953,14 @@ a.dashboard-card:hover .tarjeta-enlace span {
   font-size: 14px;
 }
 
+.campo input[type="date"]::-webkit-calendar-picker-indicator {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
 .campo input[type="date"]:focus {
   border-color: #5674bd;
   outline: 0;
