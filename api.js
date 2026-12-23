@@ -110,6 +110,7 @@ function mostrarCargaApi(accion) {
     listarServidores: 'Cargando servidores…',
     guardarActa: 'Guardando acta…',
     cambiarClavePropia: 'Actualizando tu clave…',
+    obtenerEstadisticas: 'Calculando estadísticas…',
     cerrarSesion: 'Cerrando sesión…'
   };
   const texto = overlay.querySelector('#loading-texto');

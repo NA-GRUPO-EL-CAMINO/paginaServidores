@@ -7,7 +7,7 @@
     <title>Panel | NA El Camino</title>
     <link rel="stylesheet" href="styles.css?v=6">
     <script src="api.js?v=4" defer></script>
-    <script src="menu.js?v=8" defer></script>
+    <script src="menu.js?v=9" defer></script>
   </head>
   <body class="pagina-app">
     <header class="app-header">
@@ -28,7 +28,7 @@
           <span class="nav-icono" aria-hidden="true">♙</span>
           SERVIDORES
         </a>
-        <a class="nav-link activo" href="#estadisticas" aria-current="page">
+        <a class="nav-link" href="estadisticas.html">
           <span class="nav-icono" aria-hidden="true">▥</span>
           ESTADISTICAS
         </a>
@@ -92,7 +92,7 @@
           <span class="tarjeta-enlace">Abrir directorio <span aria-hidden="true">→</span></span>
         </a>
 
-        <section id="estadisticas" class="dashboard-card tarjeta-estadisticas">
+        <a id="estadisticas" class="dashboard-card tarjeta-estadisticas" href="estadisticas.html">
           <span class="tarjeta-icono icono-verde" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M4.5 19.5V12M10 19.5V5M15.5 19.5v-9M21 19.5V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -102,36 +102,10 @@
           <span class="tarjeta-etiqueta">RESUMEN</span>
           <h3>Estadísticas</h3>
           <p>Próximamente podrás consultar aquí los indicadores de las reuniones.</p>
-          <span class="etiqueta-proximamente"><i aria-hidden="true"></i> Próximamente</span>
-        </section>
+          <span class="tarjeta-enlace">Abrir estadísticas <span aria-hidden="true">→</span></span>
+        </a>
       </section>
 
-      <section id="panel-cambiar-clave" class="password-card" hidden>
-        <div>
-          <p class="eyebrow">SEGURIDAD DE LA CUENTA</p>
-          <h2>Cambiar mi clave</h2>
-          <p class="password-description">Solo cambia la clave de tu propia cuenta. Necesitarás confirmar tu clave actual.</p>
-        </div>
-        <form id="form-cambiar-clave" class="password-form">
-          <div class="campo">
-            <label for="clave-actual">Clave actual <span>*</span></label>
-            <input id="clave-actual" name="claveActual" type="password" autocomplete="current-password" required>
-          </div>
-          <div class="campo">
-            <label for="clave-nueva">Nueva clave <span>*</span></label>
-            <input id="clave-nueva" name="claveNueva" type="password" autocomplete="new-password" maxlength="200" required>
-          </div>
-          <div class="campo">
-            <label for="confirmar-clave-nueva">Confirmar nueva clave <span>*</span></label>
-            <input id="confirmar-clave-nueva" name="confirmarClaveNueva" type="password" autocomplete="new-password" maxlength="200" required>
-          </div>
-          <p id="mensaje-cambiar-clave" class="mensaje" role="status" aria-live="polite"></p>
-          <button id="boton-cambiar-clave" class="boton-principal" type="submit">
-            <span id="texto-cambiar-clave">Actualizar mi clave</span>
-            <span class="flecha-boton" aria-hidden="true">→</span>
-          </button>
-        </form>
-      </section>
     </main>
   </body>
 </html>

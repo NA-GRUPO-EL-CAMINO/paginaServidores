@@ -724,23 +724,20 @@ a.dashboard-card:hover {
   line-height: 1.6;
 }
 
-.password-card {
+.password-settings {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 30px;
   margin-top: 22px;
-  padding: 28px;
-  border: 1px solid var(--borde);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 7px 22px rgb(25 42 79 / 4%);
+  padding-top: 22px;
+  border-top: 1px solid #edf0f5;
 }
 
-.password-card[hidden] {
+.password-settings[hidden] {
   display: none;
 }
 
-.password-card .eyebrow {
+.password-settings .eyebrow {
   margin: 0 0 8px;
   color: var(--turquesa);
   font-size: 10px;
@@ -748,7 +745,7 @@ a.dashboard-card:hover {
   letter-spacing: 0.12em;
 }
 
-.password-card h2 {
+.password-settings h2 {
   margin: 0 0 8px;
   color: #1e2b47;
   font-size: 20px;
@@ -1177,6 +1174,276 @@ a.dashboard-card:hover .tarjeta-enlace span {
   padding: 27px 0 72px;
 }
 
+.pagina-estadisticas {
+  max-width: 1120px;
+  padding: 27px 0 72px;
+}
+
+.estadisticas-filtros,
+.grafico-card {
+  padding: 25px 28px;
+  border: 1px solid var(--borde);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 9px 28px rgb(25 42 79 / 5%);
+}
+
+.estadisticas-filtros .tabla-card-heading,
+.grafico-card .tabla-card-heading {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.estadisticas-filtros .tabla-card-heading .eyebrow,
+.grafico-card .tabla-card-heading .eyebrow {
+  margin-bottom: 7px;
+  color: var(--turquesa);
+}
+
+.estadisticas-filtros .tabla-card-heading h2,
+.grafico-card .tabla-card-heading h2 {
+  margin: 0;
+  color: #22304c;
+  font-size: 17px;
+}
+
+.formulario-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 20px;
+  padding-top: 21px;
+}
+
+.formulario-estadisticas .campo input[type="date"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid #dce2ed;
+  border-radius: 10px;
+  background: #fff;
+  color: #17233e;
+  font-size: 14px;
+}
+
+.formulario-estadisticas .campo input[type="date"]:focus {
+  border-color: #5674bd;
+  outline: 0;
+  box-shadow: 0 0 0 4px rgb(31 61 133 / 10%);
+}
+
+.formulario-estadisticas-pie {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0f5;
+}
+
+.formulario-estadisticas-pie .mensaje {
+  margin: 0;
+}
+
+.estadisticas-resumen {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.resumen-estadistica {
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+  padding: 18px 20px;
+  border: 1px solid var(--borde);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgb(25 42 79 / 4%);
+}
+
+.resumen-estadistica span {
+  color: #77839a;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.resumen-estadistica strong {
+  overflow: hidden;
+  color: var(--azul);
+  font-size: clamp(20px, 2.7vw, 27px);
+  letter-spacing: -0.035em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grafico-card {
+  margin-top: 20px;
+}
+
+.grafico-card .tabla-card-heading {
+  align-items: center;
+}
+
+.mensaje-grafico {
+  margin: 22px 0 0;
+  color: #77839a;
+  font-size: 13px;
+  text-align: center;
+}
+
+.contenedor-grafico {
+  width: 100%;
+  min-height: 120px;
+  margin: 18px auto 10px;
+  overflow-x: auto;
+}
+
+.grafico-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.contenedor-grafico > .grafico-svg {
+  min-width: 720px;
+}
+
+.linea-cuadricula {
+  stroke: #e9edf4;
+  stroke-width: 1;
+}
+
+.etiqueta-eje {
+  fill: #7d889d;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.etiqueta-y {
+  text-anchor: end;
+}
+
+.etiqueta-x {
+  text-anchor: middle;
+}
+
+.barra-estadistica {
+  fill: #1f3d85;
+}
+
+.linea-estadistica {
+  fill: none;
+  stroke: #1f3d85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.punto-estadistica {
+  fill: #16a995;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.distribucion-dona {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.distribucion-dona .grafico-svg {
+  width: min(100%, 360px);
+  justify-self: center;
+}
+
+.segmento-dona {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.total-dona {
+  fill: #22304c;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 750;
+  text-anchor: middle;
+}
+
+.leyenda-dona {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leyenda-dona li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  color: #69758e;
+  font-size: 12px;
+}
+
+.leyenda-dona li strong {
+  color: #22304c;
+  font-variant-numeric: tabular-nums;
+}
+
+.muestra-dona {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.tabla-estadisticas-scroll {
+  max-height: 320px;
+  overflow: auto;
+  margin-top: 18px;
+  border-top: 1px solid #edf0f5;
+}
+
+.tabla-estadisticas {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-estadisticas th,
+.tabla-estadisticas td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 12px;
+}
+
+.tabla-estadisticas th {
+  position: sticky;
+  top: 0;
+  background: #f7f8fc;
+  color: #77839a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tabla-estadisticas td {
+  color: #35435e;
+}
+
+.tabla-estadisticas th:last-child,
+.tabla-estadisticas td:last-child {
+  text-align: right;
+}
+
 .tabla-card {
   overflow: hidden;
   padding: 25px 28px 20px;
@@ -1526,10 +1793,22 @@ a.dashboard-card:hover .tarjeta-enlace span {
     padding: 21px;
   }
 
-  .password-card {
+  .password-settings {
     grid-template-columns: 1fr;
     gap: 20px;
-    padding: 22px;
+  }
+
+  .formulario-estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .estadisticas-resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .distribucion-dona {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
   .pagina-acta {
@@ -1657,6 +1936,38 @@ a.dashboard-card:hover .tarjeta-enlace span {
   .campos-nombres,
   .campos-aniversario {
     grid-template-columns: 1fr;
+  }
+
+  .estadisticas-filtros,
+  .grafico-card {
+    padding: 20px 17px;
+  }
+
+  .formulario-estadisticas {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .formulario-estadisticas-pie {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .formulario-estadisticas-pie .boton-guardar {
+    width: 100%;
+  }
+
+  .estadisticas-resumen {
+    gap: 9px;
+  }
+
+  .resumen-estadistica {
+    padding: 14px;
+  }
+
+  .tabla-estadisticas th,
+  .tabla-estadisticas td {
+    padding: 10px 8px;
   }
 
   .formulario-servidor {

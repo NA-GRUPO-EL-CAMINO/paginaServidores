@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1f3d85">
     <title>Servidores | NA El Camino</title>
-    <link rel="stylesheet" href="styles.css?v=5">
-    <script src="api.js?v=3" defer></script>
-    <script src="servidores.js?v=1" defer></script>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <script src="api.js?v=4" defer></script>
+    <script src="servidores.js?v=2" defer></script>
   </head>
   <body class="pagina-app">
     <header class="app-header">
@@ -28,7 +28,7 @@
           <span class="nav-icono" aria-hidden="true">♙</span>
           SERVIDORES
         </a>
-        <a class="nav-link" href="menu.html#estadisticas">
+        <a class="nav-link" href="estadisticas.html">
           <span class="nav-icono" aria-hidden="true">▥</span>
           ESTADISTICAS
         </a>
@@ -81,6 +81,33 @@
           </table>
           <p id="directorio-vacio" class="directorio-vacio" hidden>No hay servidores registrados.</p>
         </div>
+
+        <section id="panel-cambiar-clave" class="password-settings" hidden>
+          <div>
+            <p class="eyebrow">SEGURIDAD DE MI CUENTA</p>
+            <h2>Cambiar mi clave</h2>
+            <p class="password-description">Solo cambia la clave de tu propia cuenta. Necesitarás confirmar tu clave actual.</p>
+          </div>
+          <form id="form-cambiar-clave" class="password-form">
+            <div class="campo">
+              <label for="clave-actual">Clave actual <span>*</span></label>
+              <input id="clave-actual" name="claveActual" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="campo">
+              <label for="clave-nueva">Nueva clave <span>*</span></label>
+              <input id="clave-nueva" name="claveNueva" type="password" autocomplete="new-password" maxlength="200" required>
+            </div>
+            <div class="campo">
+              <label for="confirmar-clave-nueva">Confirmar nueva clave <span>*</span></label>
+              <input id="confirmar-clave-nueva" name="confirmarClaveNueva" type="password" autocomplete="new-password" maxlength="200" required>
+            </div>
+            <p id="mensaje-cambiar-clave" class="mensaje" role="status" aria-live="polite"></p>
+            <button id="boton-cambiar-clave" class="boton-principal" type="submit">
+              <span id="texto-cambiar-clave">Actualizar mi clave</span>
+              <span class="flecha-boton" aria-hidden="true">→</span>
+            </button>
+          </form>
+        </section>
       </section>
 
       <section id="panel-edicion" class="form-card panel-edicion-servidores" hidden>

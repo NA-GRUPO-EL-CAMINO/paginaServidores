@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1f3d85">
+    <title>Estadísticas | NA El Camino</title>
+    <link rel="stylesheet" href="styles.css?v=7">
+    <script src="api.js?v=5" defer></script>
+    <script src="estadisticas.js?v=1" defer></script>
+  </head>
+  <body class="pagina-app">
+    <header class="app-header">
+      <a class="marca" href="menu.html" aria-label="NA El Camino, panel principal">
+        <img src="assets/na-logo.png" alt="">
+        <span class="marca-texto">
+          <strong>NA El Camino</strong>
+          <small>Panel de reuniones</small>
+        </span>
+      </a>
+
+      <nav class="menu-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="acta.html">
+          <span class="nav-icono" aria-hidden="true">▤</span>
+          ACTA REUNION
+        </a>
+        <a class="nav-link" href="servidores.html">
+          <span class="nav-icono" aria-hidden="true">♙</span>
+          SERVIDORES
+        </a>
+        <a class="nav-link activo" href="estadisticas.html" aria-current="page">
+          <span class="nav-icono" aria-hidden="true">▥</span>
+          ESTADISTICAS
+        </a>
+      </nav>
+
+      <button id="cerrar-sesion" class="boton-cerrar-sesion" type="button">
+        <span class="logout-icono" aria-hidden="true">↗</span>
+        Cerrar sesión
+      </button>
+    </header>
+
+    <main class="page-content pagina-estadisticas">
+      <div class="migas">
+        <a href="menu.html">Panel principal</a>
+        <span aria-hidden="true">/</span>
+        <span>Estadísticas</span>
+      </div>
+
+      <section class="acta-intro">
+        <div>
+          <p class="eyebrow">RESUMEN DEL GRUPO</p>
+          <h1>Estadísticas</h1>
+          <p>Consulta los datos de las reuniones dentro del periodo que elijas.</p>
+        </div>
+        <span class="estado-formulario"><i aria-hidden="true"></i> Datos de reuniones</span>
+      </section>
+
+      <section class="estadisticas-filtros" aria-labelledby="titulo-filtros">
+        <div class="tabla-card-heading">
+          <div>
+            <p class="eyebrow">PERIODO Y VISUALIZACIÓN</p>
+            <h2 id="titulo-filtros">Personaliza tus estadísticas</h2>
+          </div>
+        </div>
+        <form id="form-estadisticas" class="formulario-estadisticas">
+          <div class="campo">
+            <label for="fecha-inicio">Fecha de inicio <span>*</span></label>
+            <input id="fecha-inicio" name="fechaInicio" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="fecha-fin">Fecha de fin <span>*</span></label>
+            <input id="fecha-fin" name="fechaFin" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="metrica-estadistica">Dato para el gráfico</label>
+            <select id="metrica-estadistica" name="metrica">
+              <option value="asistentes">Asistentes</option>
+              <option value="recienLlegados">Recién llegados</option>
+              <option value="septima">Séptima</option>
+              <option value="aniversarios">Aniversarios</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="tipo-grafico">Tipo de gráfico</label>
+            <select id="tipo-grafico" name="tipoGrafico">
+              <option value="barras">Barras</option>
+              <option value="linea">Línea</option>
+              <option value="dona">Dona</option>
+            </select>
+          </div>
+          <div class="formulario-estadisticas-pie">
+            <p id="mensaje-estadisticas" class="mensaje" role="status" aria-live="polite"></p>
+            <button id="boton-estadisticas" class="boton-principal boton-guardar" type="submit">
+              <span id="texto-boton-estadisticas">Mostrar estadísticas</span>
+              <span class="flecha-boton" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="resultados-estadisticas" hidden>
+        <div class="estadisticas-resumen" aria-label="Totales del periodo">
+          <article class="resumen-estadistica">
+            <span>Asistentes</span>
+            <strong id="total-asistentes">0</strong>
+          </article>
+          <article class="resumen-estadistica">
+            <span>Recién llegados</span>
+            <strong id="total-recien-llegados">0</strong>
+          </article>
+          <article class="resumen-estadistica">
+            <span>Séptima</span>
+            <strong id="total-septima">0</strong>
+          </article>
+          <article class="resumen-estadistica">
+            <span>Aniversarios</span>
+            <strong id="total-aniversarios">0</strong>
+          </article>
+        </div>
+
+        <section class="grafico-card" aria-labelledby="titulo-grafico">
+          <div class="tabla-card-heading">
+            <div>
+              <p class="eyebrow">TENDENCIA POR FECHA</p>
+              <h2 id="titulo-grafico">Asistentes</h2>
+            </div>
+            <span id="rango-grafico" class="contador-servidores"></span>
+          </div>
+          <p id="mensaje-grafico" class="mensaje-grafico" role="status" aria-live="polite" hidden></p>
+          <div id="contenedor-grafico" class="contenedor-grafico"></div>
+          <div class="tabla-estadisticas-scroll">
+            <table class="tabla-estadisticas">
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th id="encabezado-metrica" scope="col">Asistentes</th>
+                </tr>
+              </thead>
+              <tbody id="filas-estadisticas"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <iframe name="respuesta-gas" title="Respuesta del servidor" class="marco-oculto" aria-hidden="true" tabindex="-1"></iframe>
+  </body>
+</html>
