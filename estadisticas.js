@@ -25,24 +25,56 @@ let recargarAlTerminar = false;
 const METRICAS = {
   asistentes: {
     nombre: 'Asistentes',
+    concepto: 'la cantidad de asistentes',
+    ejemploMedia: 'si asistieron 4, 6 y 8 personas',
+    ejemploValores: [4, 6, 8],
+    ejemploModaValores: [4, 6, 6, 8],
+    ejemploModaValor: 6,
+    unidadPromedio: 'personas',
+    prefijoEjemplo: '',
+    variacion: 'Muestra si la cantidad de asistentes fue parecida cada día o si cambió mucho entre reuniones.',
     totalId: 'total-asistentes',
     color: '#1f3d85',
     colorFondo: '#edf2ff'
   },
   recienLlegados: {
     nombre: 'Recién llegados',
+    concepto: 'la cantidad de recién llegados',
+    ejemploMedia: 'si llegaron 4, 6 y 8 personas nuevas',
+    ejemploValores: [4, 6, 8],
+    ejemploModaValores: [4, 6, 6, 8],
+    ejemploModaValor: 6,
+    unidadPromedio: 'personas nuevas',
+    prefijoEjemplo: '',
+    variacion: 'Muestra si la cantidad de recién llegados fue parecida cada día o si cambió mucho entre reuniones.',
     totalId: 'total-recien-llegados',
     color: '#16a995',
     colorFondo: '#e8f7f3'
   },
   septima: {
     nombre: 'Séptima',
+    concepto: 'el monto de la Séptima',
+    ejemploMedia: 'si se recibieron $4, $6 y $8',
+    ejemploValores: [4, 6, 8],
+    ejemploModaValores: [4, 6, 6, 8],
+    ejemploModaValor: 6,
+    unidadPromedio: '',
+    prefijoEjemplo: '$',
+    variacion: 'Muestra si el monto de la Séptima fue parecido cada día o si cambió mucho entre reuniones.',
     totalId: 'total-septima',
     color: '#e8a23b',
     colorFondo: '#fff4df'
   },
   aniversarios: {
     nombre: 'Aniversarios',
+    concepto: 'la cantidad de aniversarios',
+    ejemploMedia: 'si hubo 1, 2 y 3 aniversarios',
+    ejemploValores: [1, 2, 3],
+    ejemploModaValores: [1, 2, 2, 3],
+    ejemploModaValor: 2,
+    unidadPromedio: 'aniversarios',
+    prefijoEjemplo: '',
+    variacion: 'Muestra si la cantidad de aniversarios fue parecida cada día o si cambió mucho entre reuniones.',
     totalId: 'total-aniversarios',
     color: '#8a6bb6',
     colorFondo: '#f1ebf8'
@@ -62,21 +94,43 @@ const COLORES_GRAFICO = [
 ];
 
 const FILAS_ANALISIS = [
-  { clave: 'media', nombre: 'Media', descripcion: 'Es el promedio. Por ejemplo, si en tres reuniones asistieron 4, 6 y 8 personas, el promedio es 6.' },
-  { clave: 'errorTipico', nombre: 'Error típico', descripcion: 'Da una idea de cuánto podría cambiar el promedio al mirar otros días. Un número pequeño significa que el promedio es más estable.' },
-  { clave: 'mediana', nombre: 'Mediana', descripcion: 'Ordena los números de menor a mayor: la mediana es el que queda en medio.' },
-  { clave: 'moda', nombre: 'Moda', descripcion: 'Es el número que más se repitió. Si ningún número se repitió, verás un guion.' },
-  { clave: 'desviacionEstandar', nombre: 'Desviación estándar', descripcion: 'Muestra si la asistencia fue parecida cada día o si cambió mucho entre reuniones.' },
-  { clave: 'varianzaMuestra', nombre: 'Varianza de la muestra', descripcion: 'También mide cuánto cambiaron los números. Es una forma más matemática de expresar esa diferencia.' },
-  { clave: 'curtosis', nombre: 'Curtosis', descripcion: 'Ayuda a notar si hubo días muy distintos a lo acostumbrado, como una reunión con mucha más asistencia.' },
-  { clave: 'asimetria', nombre: 'Coeficiente de asimetría', descripcion: 'Muestra si unos pocos días tuvieron números mucho mayores o mucho menores que los demás.' },
-  { clave: 'rango', nombre: 'Rango', descripcion: 'Es la diferencia entre el día con el número más alto y el día con el más bajo.' },
-  { clave: 'minimo', nombre: 'Mínimo', descripcion: 'Es el número más pequeño registrado en las reuniones del periodo.' },
-  { clave: 'maximo', nombre: 'Máximo', descripcion: 'Es el número más grande registrado en las reuniones del periodo.' },
-  { clave: 'suma', nombre: 'Suma', descripcion: 'Es el total al juntar los números de todos los días del periodo.' },
-  { clave: 'cuenta', nombre: 'Cuenta', descripcion: 'Es cuántos días distintos tienen un acta en las fechas elegidas.' },
-  { clave: 'confianza95', nombre: 'Nivel de confianza (95,0%)', descripcion: 'Es un margen de “más o menos” alrededor del promedio. El 95% es el nivel elegido para calcularlo; un margen pequeño indica un promedio más preciso.' }
+  { clave: 'media', nombre: 'Promedio (media)', descripcion: (metrica) => 'Es el promedio ' + complementoDe(metrica.concepto) + ' por reunión. Por ejemplo, ' + metrica.ejemploMedia + '; el cálculo es ' + crearFormulaEjemplo(metrica, metrica.ejemploValores, metrica.ejemploValores.length, calcularSumaEjemplo(metrica) / metrica.ejemploValores.length) + '.' },
+  { clave: 'errorTipico', nombre: 'Error típico', descripcion: (metrica) => 'Ayuda a ver cuánto podría variar el promedio ' + complementoDe(metrica.concepto) + '. Si el número es pequeño, el promedio suele mantenerse parecido.' },
+  { clave: 'mediana', nombre: 'Mediana', descripcion: (metrica) => 'Ordena de menor a mayor los valores ' + complementoDe(metrica.concepto) + '. La mediana es el que queda en medio. Ejemplo: ' + crearListaEjemplo(metrica, metrica.ejemploValores) + ' → ' + crearValorEjemplo(metrica, metrica.ejemploValores[Math.floor(metrica.ejemploValores.length / 2)]) + '.' },
+  { clave: 'moda', nombre: 'Moda', descripcion: (metrica) => 'Es el valor ' + complementoDe(metrica.concepto) + ' que más se repitió. Ejemplo: ' + crearListaEjemplo(metrica, metrica.ejemploModaValores) + ' → ' + crearValorEjemplo(metrica, metrica.ejemploModaValor) + '.' },
+  { clave: 'desviacionEstandar', nombre: 'Desviación estándar', descripcion: (metrica) => metrica.variacion },
+  { clave: 'varianzaMuestra', nombre: 'Varianza de la muestra', descripcion: (metrica) => 'También mide cuánto cambiaron los resultados ' + complementoDe(metrica.concepto) + '. Un número pequeño significa que fueron más parecidos entre reuniones.' },
+  { clave: 'curtosis', nombre: 'Curtosis', descripcion: (metrica) => 'Ayuda a notar si algún día el resultado registrado ' + complementoDe(metrica.concepto) + ' fue muy distinto al de los demás.' },
+  { clave: 'asimetria', nombre: 'Coeficiente de asimetría', descripcion: (metrica) => 'Muestra si unos pocos días tuvieron valores registrados ' + complementoDe(metrica.concepto) + ' mucho mayores o menores que lo habitual.' },
+  { clave: 'rango', nombre: 'Rango', descripcion: (metrica) => 'Es la diferencia entre el valor más alto y el más bajo ' + complementoDe(metrica.concepto) + '. Ejemplo: ' + crearValorEjemplo(metrica, Math.max.apply(null, metrica.ejemploValores)) + ' − ' + crearValorEjemplo(metrica, Math.min.apply(null, metrica.ejemploValores)) + ' = ' + crearValorEjemplo(metrica, Math.max.apply(null, metrica.ejemploValores) - Math.min.apply(null, metrica.ejemploValores)) + '.' },
+  { clave: 'minimo', nombre: 'Mínimo', descripcion: (metrica) => 'Es el valor más pequeño ' + complementoDe(metrica.concepto) + ' registrado en el periodo. Ejemplo: entre ' + crearListaEjemplo(metrica, metrica.ejemploValores) + ', el mínimo es ' + crearValorEjemplo(metrica, Math.min.apply(null, metrica.ejemploValores)) + '.' },
+  { clave: 'maximo', nombre: 'Máximo', descripcion: (metrica) => 'Es el valor más grande ' + complementoDe(metrica.concepto) + ' registrado en el periodo. Ejemplo: entre ' + crearListaEjemplo(metrica, metrica.ejemploValores) + ', el máximo es ' + crearValorEjemplo(metrica, Math.max.apply(null, metrica.ejemploValores)) + '.' },
+  { clave: 'suma', nombre: 'Suma', descripcion: (metrica) => 'Es el total al juntar los valores ' + complementoDe(metrica.concepto) + '. Ejemplo: ' + crearFormulaEjemplo(metrica, metrica.ejemploValores, null, calcularSumaEjemplo(metrica)) + '.' },
+  { clave: 'cuenta', nombre: 'Cuenta', descripcion: (metrica) => 'Es cuántos días distintos con acta aportan datos ' + complementoDe(metrica.concepto) + ' en las fechas elegidas.' },
+  { clave: 'confianza95', nombre: 'Nivel de confianza (95,0%)', descripcion: (metrica) => 'Es un margen de “más o menos” alrededor del promedio ' + complementoDe(metrica.concepto) + '. Un margen pequeño indica que el promedio calculado es más preciso.' }
 ];
+
+function complementoDe(texto) {
+  return texto.indexOf('el ') === 0 ? 'del ' + texto.slice(3) : 'de ' + texto;
+}
+
+function crearValorEjemplo(metrica, valor) {
+  return metrica.prefijoEjemplo + valor;
+}
+
+function calcularSumaEjemplo(metrica) {
+  return metrica.ejemploValores.reduce((total, valor) => total + valor, 0);
+}
+
+function crearListaEjemplo(metrica, valores) {
+  return valores.map((valor) => crearValorEjemplo(metrica, valor)).join(', ');
+}
+
+function crearFormulaEjemplo(metrica, valores, divisor, resultado) {
+  const formula = '(' + valores.map((valor) => crearValorEjemplo(metrica, valor)).join(' + ') + ')' +
+    (divisor ? ' ÷ ' + divisor : '') + ' = ' + crearValorEjemplo(metrica, resultado);
+  return formula + (metrica.unidadPromedio ? ' ' + metrica.unidadPromedio : '');
+}
 
 if (!token) {
   window.location.replace('index.html');
@@ -90,6 +144,7 @@ if (!token) {
   campoFechaFin.addEventListener('change', actualizarPorCambioFecha);
   selectorMetrica.addEventListener('change', () => {
     marcarMetricaSeleccionada(selectorMetrica.value);
+    actualizarExplicaciones(selectorMetrica.value);
     renderizarResultados();
   });
   selectorGrafico.addEventListener('change', renderizarResultados);
@@ -220,12 +275,25 @@ function actualizarAnalisis() {
     const nombre = document.createElement('span');
     nombre.className = 'nombre-estadistica';
     nombre.textContent = estadistica.nombre;
-    const ayuda = document.createElement('details');
+    const ayuda = document.createElement('div');
     ayuda.className = 'ayuda-estadistica';
-    const botonAyuda = document.createElement('summary');
+    const idExplicacion = 'explicacion-' + estadistica.clave;
+    const botonAyuda = document.createElement('button');
+    botonAyuda.type = 'button';
+    botonAyuda.className = 'boton-ayuda-estadistica';
     botonAyuda.textContent = '¿Qué significa?';
+    botonAyuda.setAttribute('aria-expanded', 'false');
+    botonAyuda.setAttribute('aria-controls', idExplicacion);
     const descripcion = document.createElement('p');
-    descripcion.textContent = estadistica.descripcion;
+    descripcion.id = idExplicacion;
+    descripcion.className = 'explicacion-estadistica';
+    descripcion.hidden = true;
+    descripcion.textContent = estadistica.descripcion(METRICAS[metricaActiva]);
+    botonAyuda.addEventListener('click', () => {
+      const abierta = botonAyuda.getAttribute('aria-expanded') === 'true';
+      botonAyuda.setAttribute('aria-expanded', String(!abierta));
+      descripcion.hidden = abierta;
+    });
     ayuda.append(botonAyuda, descripcion);
     encabezado.append(nombre, ayuda);
     fila.appendChild(encabezado);
@@ -245,6 +313,15 @@ function actualizarAnalisis() {
     filasAnalisis.appendChild(fila);
   });
   marcarMetricaSeleccionada(selectorMetrica.value);
+}
+
+function actualizarExplicaciones(metrica) {
+  FILAS_ANALISIS.forEach((estadistica) => {
+    const descripcion = document.getElementById('explicacion-' + estadistica.clave);
+    if (descripcion) {
+      descripcion.textContent = estadistica.descripcion(METRICAS[metrica]);
+    }
+  });
 }
 
 function calcularAnalisisDescriptivo(valores) {

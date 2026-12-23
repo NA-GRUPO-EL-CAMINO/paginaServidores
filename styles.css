@@ -1344,7 +1344,8 @@ a.dashboard-card:hover .tarjeta-enlace span {
   font-weight: 450;
 }
 
-.ayuda-estadistica summary {
+.boton-ayuda-estadistica {
+  font-family: inherit;
   width: fit-content;
   padding: 3px 7px;
   border: 1px solid #dce5f5;
@@ -1354,28 +1355,28 @@ a.dashboard-card:hover .tarjeta-enlace span {
   cursor: pointer;
   font-size: 10px;
   font-weight: 650;
-  list-style: none;
 }
 
-.ayuda-estadistica summary::-webkit-details-marker {
-  display: none;
-}
-
-.ayuda-estadistica summary::after {
+.boton-ayuda-estadistica::after {
   content: " +";
   font-weight: 800;
 }
 
-.ayuda-estadistica[open] summary::after {
+.boton-ayuda-estadistica[aria-expanded="true"]::after {
   content: " −";
 }
 
-.ayuda-estadistica summary:hover {
+.boton-ayuda-estadistica:hover,
+.boton-ayuda-estadistica:focus-visible {
   border-color: #b8c8e7;
   background: #edf2ff;
 }
 
-.ayuda-estadistica p {
+.ayuda-estadistica .explicacion-estadistica[hidden] {
+  display: none;
+}
+
+.ayuda-estadistica .explicacion-estadistica {
   margin: 6px 0 1px;
   color: #8792a6;
   font-size: 10px;
