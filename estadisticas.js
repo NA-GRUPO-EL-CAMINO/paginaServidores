@@ -62,20 +62,20 @@ const COLORES_GRAFICO = [
 ];
 
 const FILAS_ANALISIS = [
-  { clave: 'media', nombre: 'Media', descripcion: 'Promedio de los valores diarios.' },
-  { clave: 'errorTipico', nombre: 'Error típico', descripcion: 'Precisión estimada de la media (desviación / √cuenta).' },
-  { clave: 'mediana', nombre: 'Mediana', descripcion: 'Valor central al ordenar los días.' },
-  { clave: 'moda', nombre: 'Moda', descripcion: 'Valor que más se repite; sin repeticiones no hay moda.' },
-  { clave: 'desviacionEstandar', nombre: 'Desviación estándar', descripcion: 'Dispersión diaria respecto a la media.' },
-  { clave: 'varianzaMuestra', nombre: 'Varianza de la muestra', descripcion: 'Dispersión al cuadrado, calculada como muestra.' },
-  { clave: 'curtosis', nombre: 'Curtosis', descripcion: 'Positiva: colas más pesadas; negativa: más ligeras que una normal.' },
-  { clave: 'asimetria', nombre: 'Coeficiente de asimetría', descripcion: 'Positiva: cola hacia la derecha; negativa: hacia la izquierda.' },
-  { clave: 'rango', nombre: 'Rango', descripcion: 'Diferencia entre el máximo y el mínimo.' },
-  { clave: 'minimo', nombre: 'Mínimo', descripcion: 'El menor valor diario del periodo.' },
-  { clave: 'maximo', nombre: 'Máximo', descripcion: 'El mayor valor diario del periodo.' },
-  { clave: 'suma', nombre: 'Suma', descripcion: 'Total acumulado durante el periodo.' },
-  { clave: 'cuenta', nombre: 'Cuenta', descripcion: 'Número de días con acta dentro del periodo.' },
-  { clave: 'confianza95', nombre: 'Nivel de confianza (95,0%)', descripcion: 'Margen de error de la media; intervalo: media ± margen.' }
+  { clave: 'media', nombre: 'Media', descripcion: 'Es el promedio. Por ejemplo, si en tres reuniones asistieron 4, 6 y 8 personas, el promedio es 6.' },
+  { clave: 'errorTipico', nombre: 'Error típico', descripcion: 'Da una idea de cuánto podría cambiar el promedio al mirar otros días. Un número pequeño significa que el promedio es más estable.' },
+  { clave: 'mediana', nombre: 'Mediana', descripcion: 'Ordena los números de menor a mayor: la mediana es el que queda en medio.' },
+  { clave: 'moda', nombre: 'Moda', descripcion: 'Es el número que más se repitió. Si ningún número se repitió, verás un guion.' },
+  { clave: 'desviacionEstandar', nombre: 'Desviación estándar', descripcion: 'Muestra si la asistencia fue parecida cada día o si cambió mucho entre reuniones.' },
+  { clave: 'varianzaMuestra', nombre: 'Varianza de la muestra', descripcion: 'También mide cuánto cambiaron los números. Es una forma más matemática de expresar esa diferencia.' },
+  { clave: 'curtosis', nombre: 'Curtosis', descripcion: 'Ayuda a notar si hubo días muy distintos a lo acostumbrado, como una reunión con mucha más asistencia.' },
+  { clave: 'asimetria', nombre: 'Coeficiente de asimetría', descripcion: 'Muestra si unos pocos días tuvieron números mucho mayores o mucho menores que los demás.' },
+  { clave: 'rango', nombre: 'Rango', descripcion: 'Es la diferencia entre el día con el número más alto y el día con el más bajo.' },
+  { clave: 'minimo', nombre: 'Mínimo', descripcion: 'Es el número más pequeño registrado en las reuniones del periodo.' },
+  { clave: 'maximo', nombre: 'Máximo', descripcion: 'Es el número más grande registrado en las reuniones del periodo.' },
+  { clave: 'suma', nombre: 'Suma', descripcion: 'Es el total al juntar los números de todos los días del periodo.' },
+  { clave: 'cuenta', nombre: 'Cuenta', descripcion: 'Es cuántos días distintos tienen un acta en las fechas elegidas.' },
+  { clave: 'confianza95', nombre: 'Nivel de confianza (95,0%)', descripcion: 'Es un margen de “más o menos” alrededor del promedio. El 95% es el nivel elegido para calcularlo; un margen pequeño indica un promedio más preciso.' }
 ];
 
 if (!token) {
@@ -220,10 +220,14 @@ function actualizarAnalisis() {
     const nombre = document.createElement('span');
     nombre.className = 'nombre-estadistica';
     nombre.textContent = estadistica.nombre;
-    const descripcion = document.createElement('small');
-    descripcion.className = 'descripcion-estadistica';
+    const ayuda = document.createElement('details');
+    ayuda.className = 'ayuda-estadistica';
+    const botonAyuda = document.createElement('summary');
+    botonAyuda.textContent = '¿Qué significa?';
+    const descripcion = document.createElement('p');
     descripcion.textContent = estadistica.descripcion;
-    encabezado.append(nombre, descripcion);
+    ayuda.append(botonAyuda, descripcion);
+    encabezado.append(nombre, ayuda);
     fila.appendChild(encabezado);
 
     Object.keys(METRICAS).forEach((metrica) => {
